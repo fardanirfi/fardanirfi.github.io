@@ -1,649 +1,1070 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fardan Irfi Mubarok (Fardan) — Profil Pribadi & Portofolio</title>
-  <meta name="description" content="Website profil pribadi Fardan Irfi Mubarok (Fardan), siswa SMKN Tembarak jurusan Rekayasa Perangkat Lunak (RPL) dengan ketertarikan pada teknologi, pemrograman, dan desain." />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fardan Irfi Mubarok — Siswa RPL SMKN Tembarak</title>
+<meta name="description" content="Profil Fardan Irfi Mubarok, siswa RPL SMKN Tembarak yang siap belajar dan siap bekerja.">
+<meta property="og:title" content="Fardan — Siswa RPL SMKN Tembarak">
+<meta property="og:description" content="Siap belajar, siap bekerja.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Google Fonts: Poppins -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{--red:#e8321e;--black:#0a0a0a;--white:#ffffff;--paper:#f5f3ef;--gray:#8a8a86;--r:36px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Poppins',system-ui,sans-serif;background:#000;color:var(--white);line-height:1.55;padding:12px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+a{color:inherit}
+::selection{background:var(--red);color:#fff}
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+/* TOP BANNER */
+.banner{flex:none;background:linear-gradient(90deg,#c9220f,var(--red) 50%,#ff5a3f);color:#000;border-radius:999px;text-align:center;padding:12px 20px;font-weight:500;font-size:.95rem}
+.banner a{text-decoration:underline;text-underline-offset:3px}
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+/* NAVIGATION */
+nav{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:6px 26px;gap:16px;position:relative}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;letter-spacing:.08em;font-size:1.15rem;text-transform:uppercase}
+.logo svg{width:34px;height:34px}
+.links{display:flex;gap:6px}
+.links a{text-decoration:none;font-size:.95rem;font-weight:500;padding:8px 14px;border-radius:999px;color:#d4d4d0;transition:.2s;cursor:pointer}
+.links a:hover{color:#fff}
+.links a.on{color:#fff;background:#1c1c1c;box-shadow:inset 0 0 0 1px #333}
+.links a.on::before{content:"";display:inline-block;width:7px;height:7px;background:var(--red);border-radius:50%;margin-right:8px}
+.rt{justify-self:end;display:flex;align-items:center;gap:14px}
+.ico{width:26px;height:26px;fill:#fff;transition:.2s;display:block}
+a:hover>.ico{fill:var(--red)}
+.lang{font-family:inherit;font-weight:600;font-size:.8rem;background:transparent;color:#fff;border:1px solid #555;border-radius:999px;padding:6px 14px;cursor:pointer}
+.lang:hover{background:var(--red);border-color:var(--red);color:#000}
+.burger{display:none;background:none;border:1px solid #555;color:#fff;border-radius:12px;font-size:1.1rem;padding:2px 10px;cursor:pointer}
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Poppins"', 'sans-serif'],
-            display: ['"Poppins"', 'sans-serif'],
-          },
-          colors: {
-            voidblack: '#09090b',
-            surface: '#111114',
-            elevated: '#18181c',
-            line: 'rgba(255, 255, 255, 0.09)',
-          }
-        }
-      }
-    }
-  </script>
+/* HORIZONTAL TRACK */
+.track{flex:1;min-height:0;display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative;border-radius:var(--r)}
+.track::-webkit-scrollbar{display:none}
+.panel{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;border-radius:var(--r);overflow-y:auto;overflow-x:hidden;position:relative;padding:clamp(24px,min(4.2vw,6.5vh),64px);scrollbar-width:thin}
+.p-red{background:var(--red);color:#0a0a0a}
+.p-white{background:var(--paper);color:#0a0a0a}
+.p-black{background:#111;color:#fff;box-shadow:inset 0 0 0 1px #2b2b2b}
+.cols>*{min-width:0}
+.cols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;min-height:100%}
+.col-l{display:flex;flex-direction:column;justify-content:flex-end}
 
-  <style>
-    body {
-      background-color: #09090b;
-      color: #f4f4f5;
-      font-family: 'Poppins', sans-serif;
-      overflow-x: hidden;
-    }
+h1,h2{font-weight:400;letter-spacing:-.04em;line-height:.98;text-transform:lowercase}
+h1{font-size:clamp(3rem,min(7.4vw,13vh),7rem)}
+h2{font-size:clamp(2.4rem,min(5.8vw,10.5vh),5.6rem);margin-bottom:clamp(14px,3vh,28px)}
+.sub{font-size:clamp(1rem,1.7vw,1.5rem);letter-spacing:.06em;text-transform:uppercase;font-weight:400}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.pill{display:inline-block;font-size:.95rem;border:1px solid currentColor;border-radius:999px;padding:7px 18px;font-weight:400}
+.pill.fill{background:var(--red);border-color:var(--red);color:#000}
+.eyebrow{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+.p-red .eyebrow::before{background:#000}
 
-    .minimal-card {
-      background: rgba(17, 17, 20, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
-    }
+/* HERO FORM */
+.qf{display:flex;align-items:center;margin-top:34px;max-width:520px}
+.qf input{flex:1;min-width:0;background:transparent;border:1.5px solid #0a0a0a;border-right:0;border-radius:999px 0 0 999px;padding:19px 26px;font:inherit;font-size:1.02rem;color:#0a0a0a}
+.qf input::placeholder{color:#0a0a0a;opacity:.8}
+.qf input:focus{outline:none;background:rgba(255,255,255,.18)}
+.qf button{flex:none;width:72px;height:72px;border-radius:50%;background:#0a0a0a;border:0;color:#fff;cursor:pointer;display:grid;place-items:center;transition:.2s;margin-left:-1px}
+.qf button:hover{transform:scale(1.07);background:#fff;color:#000}
+.qf svg{width:26px;height:26px}
+.offer{margin-top:20px;font-size:1rem;display:flex;align-items:center;gap:8px;color:rgba(0,0,0,.72)}
+.offer b{font-weight:600}
+.offer svg{width:20px;height:20px;flex:none}
 
-    .minimal-card:hover {
-      border-color: rgba(255, 255, 255, 0.24);
-      background: rgba(24, 24, 28, 0.95);
-      transform: translateY(-2px);
-    }
+/* HERO ART */
+.art{position:relative;align-self:stretch;min-height:380px}
+.art .temple{position:absolute;left:0;right:0;bottom:-6px;width:100%;height:auto;max-height:100%}
+.arch{position:absolute;left:50%;bottom:0;transform:translateX(-46%);width:min(300px,48%);aspect-ratio:3/4.1;background:#fff;border:4px solid #0a0a0a;border-radius:999px 999px 0 0;overflow:hidden;display:grid;place-items:center}
+.arch img{width:100%;height:100%;object-fit:cover;display:block}
+.arch img[hidden]{display:none}
+.arch .ph{text-align:center;color:#0a0a0a;font-weight:300;font-size:7.5rem;line-height:1;letter-spacing:-.05em}
+.arch .ph small{display:block;font-size:.66rem;letter-spacing:.2em;font-weight:500;margin-top:6px}
+.bubble{position:absolute;right:0;top:12%;width:min(230px,46%);aspect-ratio:220/130;filter:drop-shadow(5px 5px 0 rgba(0,0,0,.25))}
+.bubble svg{position:absolute;inset:0;width:100%;height:100%}
+.bubble span{position:absolute;left:0;right:0;top:0;height:76%;display:grid;place-items:center;text-align:center;font-size:clamp(1rem,1.7vw,1.35rem);font-weight:500;letter-spacing:-.02em;color:#0a0a0a;padding:0 14px}
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;min-height:100%}
+.lead{font-size:clamp(1.15rem,1.7vw,1.6rem);line-height:1.5;font-weight:400;letter-spacing:-.015em;max-width:620px}
+.lead mark{background:none;color:var(--red);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chips span{border:1px solid #0a0a0a;border-radius:999px;padding:7px 18px;font-size:.92rem}
+.facts{display:grid;gap:14px}
+.fact{background:#0a0a0a;color:#fff;border-radius:28px;padding:clamp(16px,3vh,26px) 30px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.fact:nth-child(2){background:var(--red);color:#0a0a0a;margin-left:36px}
+.fact:nth-child(3){background:#fff;color:#0a0a0a;box-shadow:inset 0 0 0 1.5px #0a0a0a}
+.fact b{font-size:clamp(2rem,4vw,3.4rem);font-weight:300;letter-spacing:-.04em;line-height:1}
+.fact span{font-size:.95rem;text-align:right;max-width:190px;opacity:.85}
 
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  </style>
+/* EDUCATION */
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;margin-top:30px}
+.edu::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:#3a3a3a}
+.step{position:relative;padding:44px 32px 0 0}
+.step::before{content:"";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:#111;border:2px solid #fff}
+.step.cur::before{background:var(--red);border-color:var(--red);box-shadow:0 0 0 8px rgba(232,50,30,.25)}
+.step .yr{font-size:clamp(1.7rem,3vw,2.8rem);font-weight:300;letter-spacing:-.04em;color:#bdbdb8}
+.step.cur .yr{color:#fff}
+.step h3{font-size:clamp(1.3rem,2vw,1.9rem);font-weight:500;letter-spacing:-.025em;line-height:1.15;margin:16px 0 6px}
+.step p{color:var(--gray)}
+.step .pill{margin-top:14px;font-size:.8rem;color:var(--red)}
+
+/* SKILLS */
+.skg{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+.skc{border-radius:30px;padding:clamp(24px,4vh,38px);min-height:clamp(200px,34vh,300px);display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.skc.a{background:#0a0a0a;color:#fff}
+.skc.b{box-shadow:inset 0 0 0 1.5px #0a0a0a}
+.skc h3{font-size:clamp(1.8rem,min(4vw,7vh),3.6rem);font-weight:300;letter-spacing:-.045em;line-height:1}
+.skc .d{opacity:.75;max-width:420px;margin-top:14px}
+.lv{display:flex;gap:8px;margin-top:14px}
+.lv i{flex:1;height:14px;border-radius:999px;background:#333}
+.skc.a .lv i.on{background:var(--red)}
+.lvt{display:flex;justify-content:space-between;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin-top:10px}
+.skc.a .lvt b{color:var(--red);font-weight:600}
+
+/* WORK */
+.wg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.wc{background:#fff;color:#0a0a0a;border-radius:30px;padding:clamp(20px,3.4vh,30px);min-height:clamp(200px,34vh,290px);display:flex;flex-direction:column;justify-content:space-between;gap:24px;transition:.25s}
+.wc:hover{transform:translateY(-8px)}
+.wc .n{font-size:.85rem;letter-spacing:.16em;color:var(--gray)}
+.wc h3{font-size:clamp(1.5rem,2.4vw,2.2rem);font-weight:400;letter-spacing:-.035em;line-height:1.05}
+.wc p{color:#55554f;margin-top:8px}
+.wc .pill{align-self:flex-start;font-size:.8rem;padding:5px 14px}
+.wc.dark{background:#0a0a0a;color:#fff}
+.wc.dark p{color:#aaa}
+
+/* CONTACT */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:48px;min-height:100%;align-items:end}
+.cl{list-style:none;margin-top:12px}
+.cl a{display:flex;align-items:center;justify-content:space-between;gap:16px;text-decoration:none;padding:clamp(12px,2.4vh,20px) 4px;border-top:1px solid #333;transition:.25s}
+.cl li:last-child a{border-bottom:1px solid #333}
+.cl a:hover{padding-left:18px;color:var(--red)}
+.cl small{display:block;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gray)}
+.cl b{font-size:clamp(1.1rem,1.8vw,1.5rem);font-weight:400;letter-spacing:-.02em;word-break:break-all}
+.cl .ar{font-size:1.5rem}
+.cf{background:var(--paper);color:#0a0a0a;border-radius:30px;padding:clamp(20px,3.6vh,36px)}
+.cf label{display:block;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;margin-bottom:6px}
+.cf input,.cf textarea{width:100%;background:transparent;border:0;border-bottom:1.5px solid #0a0a0a;padding:10px 0;font:inherit;font-size:1.05rem;margin-bottom:22px;color:#0a0a0a;border-radius:0}
+.cf input:focus,.cf textarea:focus{outline:none;border-color:var(--red)}
+.cf textarea{min-height:96px;resize:vertical}
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:inherit;font-weight:500;font-size:1rem;padding:16px 30px;border-radius:999px;background:var(--red);color:#000;border:0;cursor:pointer;transition:.2s}
+.btn:hover{background:#0a0a0a;color:#fff}
+.note{font-size:.8rem;color:#6a6a65;margin-top:12px}
+.foot{margin-top:30px;font-size:.85rem;color:var(--gray)}
+
+/* CONTROLS */
+.ctrl{flex:none;display:flex;align-items:center;justify-content:space-between;padding:4px 26px 2px;gap:16px}
+.cnt{font-size:.9rem;letter-spacing:.14em;font-weight:500;min-width:80px}
+.cnt b{color:var(--red);font-weight:600}
+.dots{display:flex;gap:8px}
+.dots button{width:34px;height:6px;border-radius:6px;border:0;background:#3a3a3a;cursor:pointer;transition:.3s;padding:0}
+.dots button.on{background:var(--red);width:56px}
+.arrows{display:flex;gap:10px;min-width:80px;justify-content:flex-end}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid #555;background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.arrows button:hover:not(:disabled){background:var(--red);border-color:var(--red);color:#000}
+.arrows button:disabled{opacity:.3;cursor:default}
+.arrows svg{width:20px;height:20px}
+
+@media(max-width:1000px){
+  .cols,.about-grid,.skg,.cg{grid-template-columns:minmax(0,1fr);gap:34px;min-height:0}
+  .about-grid>*,.cg>*{min-width:0}
+  .wg{grid-template-columns:1fr}
+  .art{min-height:360px}
+}
+@media(max-width:900px){
+  body{overflow:auto;height:auto;display:block;padding:10px}
+  .banner{font-size:.82rem;padding:10px 14px;margin-bottom:8px}
+  nav{grid-template-columns:auto 1fr;padding:6px 10px}
+  .burger{display:block}
+  .links{display:none;position:absolute;top:58px;left:0;right:0;background:#111;border:1px solid #2b2b2b;border-radius:24px;flex-direction:column;padding:10px;z-index:20}
+  .links.open{display:flex}
+  .rt .ico-link{display:none}
+  .track{display:block;overflow:visible;border-radius:0;margin-top:6px}
+  .panel{display:block;margin-bottom:10px;overflow:visible;padding:30px 22px}
+  .ctrl{display:none}
+  .edu{grid-template-columns:1fr;margin-top:10px}
+  .edu::before{left:11px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .step{padding:0 0 34px 48px}
+  .step::before{left:0;top:4px}
+  .fact:nth-child(2){margin-left:0}
+  .row{gap:10px}
+  .sub{font-size:.9rem}
+  .qf input{padding:16px 20px;font-size:.95rem}
+  .qf button{width:62px;height:62px}
+  .art{min-height:340px}
+  .cf{padding:26px}
+}
+@media(max-height:760px) and (min-width:901px){
+  body{padding:8px;gap:6px}
+  .banner{padding:7px 16px;font-size:.84rem}
+  nav{padding:0 22px}
+  .logo svg{width:28px;height:28px}
+  .ctrl{padding:0 22px}
+  .arrows button{width:38px;height:38px}
+  .qf{margin-top:22px}.qf button{width:62px;height:62px}
+  .art{min-height:300px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* HORIZONTAL PORTFOLIO FRAME */
+:root{--r:22px}
+html,body{width:100%;min-height:100%;height:100%;overflow:hidden}
+body{
+  background:#292929;
+  padding:clamp(10px,3vw,34px);
+  display:flex;align-items:center;justify-content:center;
+  gap:0;overflow:hidden;
+}
+.device-shell{
+  width:min(100%,1280px);
+  height:min(86vh,820px);
+  min-height:0;
+  background:#050505;
+  border:1px solid #171717;
+  border-radius:20px;
+  padding:8px;
+  display:flex;flex-direction:column;
+  gap:6px;
+  overflow:hidden;
+  box-shadow:0 18px 55px rgba(0,0,0,.28);
+}
+.banner{
+  flex:none;
+  padding:5px 14px;
+  font-size:clamp(.58rem,.75vw,.78rem);
+  line-height:1.3;
+  border-radius:999px;
+  min-height:22px;
+}
+nav{
+  flex:none;
+  min-height:30px;
+  padding:2px 12px;
+  grid-template-columns:1fr auto 1fr;
+  gap:10px;
+}
+.logo{font-size:.78rem;gap:7px}
+.logo svg{width:20px;height:20px}
+.links{display:flex;gap:2px}
+.links a{font-size:clamp(.55rem,.65vw,.72rem);padding:5px 9px}
+.rt{gap:8px}
+.ico{width:15px;height:15px}
+.lang{font-size:.58rem;padding:3px 8px}
+.burger{display:none}
+
+.track{
+  flex:1;min-height:0;min-width:0;
+  display:flex;flex-direction:row;
+  gap:8px;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  scrollbar-width:none;border-radius:16px;
+}
+.track::-webkit-scrollbar{display:none}
+.panel{
+  flex:0 0 100%;width:100%;min-width:100%;
+  height:100%;min-height:0;
+  margin:0;border-radius:16px;
+  padding:clamp(18px,3.4vw,46px);
+  overflow-y:auto;overflow-x:hidden;
+  scroll-snap-align:start;scroll-snap-stop:always;
+}
+.cols{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(12px,3vw,38px);min-height:100%}
+.col-l{justify-content:center}
+h1{font-size:clamp(2.1rem,6.5vw,6.2rem)}
+h2{font-size:clamp(2rem,5.2vw,4.8rem)}
+.sub{font-size:clamp(.65rem,1.25vw,1.2rem)}
+.pill{font-size:.68rem;padding:5px 10px}
+.row{gap:8px}
+.qf{margin-top:clamp(14px,3vh,30px)}
+.qf input{font-size:.78rem;padding:12px 16px}
+.qf button{width:48px;height:48px}
+.qf svg{width:19px;height:19px}
+.offer{font-size:.75rem;margin-top:12px}
+.art{min-height:clamp(190px,38vh,390px)}
+.arch{border-width:3px}
+.arch .ph{font-size:clamp(3rem,8vw,6rem)}
+.arch .ph small{font-size:.42rem}
+.bubble span{font-size:clamp(.62rem,1.1vw,1rem)}
+.about-grid{grid-template-columns:1fr 1fr;gap:clamp(16px,4vw,48px)}
+.lead{font-size:clamp(.82rem,1.3vw,1.25rem)}
+.chips{gap:6px;margin-top:16px}
+.chips span{font-size:.68rem;padding:5px 10px}
+.fact{padding:14px 18px;border-radius:18px}
+.fact b{font-size:clamp(1.5rem,3.5vw,2.8rem)}
+.fact span{font-size:.72rem}
+.edu{grid-template-columns:repeat(3,1fr)}
+.step{padding:34px 14px 0 0}
+.step .yr{font-size:clamp(1.2rem,2.5vw,2.3rem)}
+.step h3{font-size:clamp(.9rem,1.6vw,1.5rem)}
+.step p{font-size:.75rem}
+.skg{grid-template-columns:1.1fr .9fr;gap:12px}
+.skc{min-height:clamp(170px,32vh,270px);padding:clamp(16px,2.5vw,30px);border-radius:20px}
+.skc h3{font-size:clamp(1.4rem,3.2vw,3rem)}
+.skc .d{font-size:.78rem}
+.wg{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.wc{min-height:clamp(160px,30vh,250px);padding:clamp(14px,2vw,24px);border-radius:20px}
+.wc h3{font-size:clamp(1.05rem,1.8vw,1.8rem)}
+.wc p{font-size:.75rem}
+.cg{grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,38px)}
+.cl b{font-size:clamp(.82rem,1.4vw,1.25rem)}
+.cf{padding:clamp(14px,2.5vw,28px);border-radius:20px}
+.cf input,.cf textarea{font-size:.85rem;margin-bottom:12px}
+.cf textarea{min-height:65px}
+.btn{font-size:.78rem;padding:11px 18px}
+.note{font-size:.65rem}
+.foot{font-size:.7rem;margin-top:18px}
+.ctrl{
+  flex:none;min-height:24px;
+  padding:0 10px 1px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.cnt{font-size:.65rem;min-width:52px}
+.dots{gap:5px}
+.dots button{width:18px;height:3px}
+.dots button.on{width:34px}
+.arrows{min-width:52px;gap:6px}
+.arrows button{width:27px;height:27px}
+.arrows svg{width:13px;height:13px}
+
+/* MOBILE AND TABLET: HORIZONTAL SLIDES */
+@media(max-width:900px){
+  html,body{height:100%;overflow:hidden}
+  body{display:flex;padding:10px;overflow:hidden}
+  .device-shell{
+    width:100%;height:calc(100dvh - 20px);min-height:0;
+    padding:6px;border-radius:17px;gap:5px;
+  }
+  .banner{font-size:.62rem;padding:6px 9px;margin:0}
+  nav{grid-template-columns:auto 1fr;padding:3px 7px;min-height:34px}
+  .logo{font-size:.72rem}
+  .logo svg{width:19px;height:19px}
+  .burger{display:block;font-size:.8rem;padding:2px 7px;border-radius:8px}
+  .links{
+    display:none;position:absolute;top:38px;left:0;right:0;
+    background:#111;border:1px solid #333;border-radius:13px;
+    flex-direction:column;padding:7px;z-index:30;
+  }
+  .links.open{display:flex}
+  .links a{font-size:.75rem;padding:8px 10px}
+  .rt{gap:7px}
+  .rt .ico-link{display:flex}
+  .ico{width:14px;height:14px}
+  .lang{font-size:.58rem;padding:3px 7px}
+  .track{
+    display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;
+    margin:0;border-radius:13px;
+  }
+  .panel{
+    display:block;flex:0 0 100%;width:100%;min-width:100%;
+    height:100%;margin:0;padding:18px 15px;
+    overflow-y:auto;overflow-x:hidden;border-radius:13px;
+  }
+  .ctrl{display:flex;padding:0 5px}
+  .cols{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:8px;min-height:100%}
+  .col-l{justify-content:center}
+  h1{font-size:clamp(1.65rem,6.8vw,3.3rem)}
+  h2{font-size:clamp(1.8rem,6vw,3.2rem)}
+  .sub{font-size:clamp(.58rem,2vw,.85rem);letter-spacing:.02em}
+  .row{gap:6px;margin-top:14px!important}
+  .pill{font-size:.58rem;padding:4px 8px}
+  .qf{margin-top:15px}
+  .qf input{font-size:.68rem;padding:9px 10px}
+  .qf button{width:38px;height:38px}
+  .offer{font-size:.62rem;margin-top:9px}
+  .offer svg{width:14px;height:14px}
+  .art{min-height:clamp(150px,30vh,260px)}
+  .arch{border-width:2px}
+  .arch .ph{font-size:clamp(2.5rem,10vw,4.2rem)}
+  .arch .ph small{font-size:.32rem}
+  .bubble{width:48%;top:8%}
+  .bubble span{font-size:clamp(.48rem,1.8vw,.75rem);padding:0 5px}
+  .about-grid{grid-template-columns:1fr;gap:18px;min-height:0}
+  .lead{font-size:.82rem}
+  .eyebrow{font-size:.62rem;margin-bottom:12px}
+  .chips{margin-top:12px}
+  .chips span{font-size:.6rem;padding:4px 8px}
+  .facts{gap:8px}
+  .fact{padding:11px 14px;border-radius:14px}
+  .fact b{font-size:1.7rem}
+  .fact span{font-size:.62rem}
+  .edu{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px}
+  .edu::before{left:0;right:0;top:8px;bottom:auto;width:auto;height:2px}
+  .step{padding:30px 8px 0 0}
+  .step::before{width:17px;height:17px;top:0}
+  .step .yr{font-size:clamp(.8rem,2.8vw,1.2rem)}
+  .step h3{font-size:clamp(.72rem,2.4vw,1rem);margin:9px 0 5px}
+  .step p{font-size:.62rem}
+  .step .pill{font-size:.52rem}
+  .skg{grid-template-columns:1fr;gap:9px}
+  .skc{min-height:140px;padding:16px;border-radius:16px;gap:18px}
+  .skc h3{font-size:1.55rem}
+  .skc .d{font-size:.7rem}
+  .lv i{height:9px}
+  .lvt{font-size:.62rem}
+  .wg{grid-template-columns:1fr;gap:8px}
+  .wc{min-height:130px;padding:14px;border-radius:16px;gap:12px}
+  .wc h3{font-size:1.2rem}
+  .wc p{font-size:.68rem}
+  .wc .pill{font-size:.58rem}
+  .cg{grid-template-columns:1fr;gap:15px;min-height:0}
+  .cl a{padding:9px 3px}
+  .cl small{font-size:.55rem}
+  .cl b{font-size:.8rem}
+  .cf{padding:15px;border-radius:16px}
+  .cf label{font-size:.58rem}
+  .cf input,.cf textarea{font-size:.78rem;padding:7px 0;margin-bottom:10px}
+  .cf textarea{min-height:48px}
+  .btn{font-size:.68rem;padding:9px 14px}
+  .note{font-size:.58rem}
+  .foot{font-size:.62rem;margin-top:10px}
+}
+@media(max-width:420px){
+  .rt .ico-link{display:none}
+  .panel{padding:15px 12px}
+  .cols{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:4px}
+  h1{font-size:clamp(1.45rem,7vw,2rem)}
+  .sub{font-size:.53rem}
+  .art{min-height:145px}
+  .qf input{padding:8px;font-size:.62rem}
+  .qf button{width:34px;height:34px}
+  .cnt{font-size:.58rem}
+  .dots button{width:13px}
+  .dots button.on{width:25px}
+}
+@media(max-height:560px) and (max-width:900px){
+  .device-shell{height:calc(100dvh - 12px)}
+  body{padding:6px}
+  .panel{padding:12px 14px}
+  .art{min-height:125px}
+  .cf textarea{min-height:35px}
+}
+</style>
 </head>
-<body class="antialiased selection:bg-white selection:text-black">
 
-  <!-- Sticky Navigation -->
-  <header class="sticky top-0 z-50 border-b border-white/[0.08] bg-[#09090b]/85 backdrop-blur-md">
-    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#top" class="flex items-center gap-3 group">
-        <span class="w-8 h-8 rounded-full border border-white/25 flex items-center justify-center text-xs font-semibold tracking-wider text-white group-hover:bg-white group-hover:text-black transition-colors">
-          FI
-        </span>
-        <span class="font-semibold text-sm tracking-tight text-white">Fardan<span class="text-zinc-500">.</span></span>
-      </a>
+<body>
+<div class="device-shell">
 
-      <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-zinc-400">
-        <a href="#tentang" class="hover:text-white transition-colors" data-i18n="nav_about">Tentang</a>
-        <a href="#pendidikan" class="hover:text-white transition-colors" data-i18n="nav_edu">Pendidikan</a>
-        <a href="#keahlian" class="hover:text-white transition-colors" data-i18n="nav_skills">Keahlian</a>
-        <a href="#portofolio" class="hover:text-white transition-colors" data-i18n="nav_portfolio">Portofolio</a>
-        <a href="#pencapaian" class="hover:text-white transition-colors" data-i18n="nav_achievements">Pencapaian</a>
-        <a href="#kontak" class="hover:text-white transition-colors" data-i18n="nav_contact">Kontak</a>
-      </nav>
+<div class="banner">
+  <a href="#contact" data-go="5" data-i18n="banner">🎓 Fardan terbuka untuk kesempatan magang &amp; PKL — hubungi saya</a>
+</div>
 
-      <div class="flex items-center gap-2.5">
-        <div class="inline-flex items-center rounded-full border border-white/15 bg-zinc-900 p-0.5 text-[11px] font-medium">
-          <button id="btn-id" onclick="setLang('id')" class="px-2.5 py-1 rounded-full bg-white text-black transition-colors">ID</button>
-          <button id="btn-en" onclick="setLang('en')" class="px-2.5 py-1 rounded-full text-zinc-400 hover:text-white transition-colors">EN</button>
-        </div>
+<nav>
+  <a href="#top" class="logo" data-go="0">
+    <svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round">
+      <rect x="3" y="3" width="34" height="34" rx="3"/>
+      <path d="M13 31V12h15M13 21h11" stroke="#e8321e" stroke-width="3.4" stroke-linecap="round"/>
+    </svg>
+    <span>Fardan</span>
+  </a>
 
-        <button id="mobile-toggle" aria-label="Menu" class="md:hidden p-2 rounded-lg border border-white/10 text-zinc-400 hover:text-white">
-          <i data-lucide="menu" class="w-4 h-4"></i>
+  <div class="links" id="links">
+    <a href="#about" data-go="1" data-i18n="n1">Tentang</a>
+    <a href="#education" data-go="2" data-i18n="n2">Pendidikan</a>
+    <a href="#skills" data-go="3" data-i18n="n3">Keahlian</a>
+    <a href="#work" data-go="4" data-i18n="n4">Karya</a>
+    <a href="#contact" data-go="5" data-i18n="n5">Kontak</a>
+  </div>
+
+  <div class="rt">
+    <a class="ico-link" href="https://instagram.com/frdnirf_" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg class="ico" viewBox="0 0 24 24">
+        <path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.2-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/>
+      </svg>
+    </a>
+
+    <a class="ico-link" href="https://wa.me/6285150743093" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <svg class="ico" viewBox="0 0 24 24">
+        <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 0 1 12 4Zm-3 3.5c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.2 2.4.9 2.9.7 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.7-.4l-1.8-.9c-.2-.1-.5-.2-.7.1l-.8 1c-.1.2-.3.2-.6.1-.3-.1-1.200-.4-2.200-1.400-.8-.7-1.400-1.600-1.500-1.900-.2-.3 0-.4.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-2c-.2-.5-.4-.5-.6-.5H9Z"/>
+      </svg>
+    </a>
+
+    <a class="ico-link" href="mailto:fardanirfi01@gmail.com" aria-label="Email">
+      <svg class="ico" viewBox="0 0 24 24">
+        <path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.6V17h16V7.6l-8 5.2-8-5.2ZM5.4 7l6.6 4.3L18.600 7H5.400Z"/>
+      </svg>
+    </a>
+
+    <button class="lang" id="lang" aria-label="Ganti bahasa">EN</button>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<main class="track" id="track">
+
+<!-- 1. HERO -->
+<section class="panel p-red" id="top">
+  <div class="cols">
+    <div class="col-l">
+      <h1 data-i18n-html="h1">siap belajar,<br>siap bekerja.</h1>
+
+      <div class="row" style="margin-top:28px">
+        <span class="sub" data-i18n="sub">Siswa RPL · SMKN Tembarak</span>
+        <span class="pill" data-i18n="role">magang / PKL</span>
+      </div>
+
+      <form class="qf" id="qf">
+        <input id="qmsg" required data-i18n-ph="ph" placeholder="Tulis pesan untuk Fardan" aria-label="Pesan singkat">
+        <button type="submit" aria-label="Kirim">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12h16M13 5l7 7-7 7"/>
+          </svg>
         </button>
+      </form>
+
+      <p class="offer">
+        <svg viewBox="0 0 24 24" fill="#0a0a0a">
+          <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/>
+        </svg>
+        <span data-i18n-html="offer"><b>Tujuan:</b> lamaran magang &amp; kerja</span>
+      </p>
+    </div>
+
+    <div class="art">
+      <svg class="temple" viewBox="0 0 520 430" fill="none" stroke="#0a0a0a" stroke-width="5" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="18,136 260,22 502,136" fill="#fff"/>
+        <polygon points="70,128 260,40 450,128" stroke-width="2.5" opacity=".35"/>
+        <circle cx="260" cy="96" r="14" fill="#e8321e" stroke-width="4"/>
+        <rect x="28" y="136" width="464" height="36" fill="#fff"/>
+        <rect x="40" y="172" width="440" height="16" fill="#fff"/>
+        <g fill="#fff">
+          <rect x="56" y="188" width="46" height="200"/>
+          <rect x="132" y="188" width="46" height="200"/>
+          <rect x="208" y="188" width="46" height="200"/>
+          <rect x="266" y="188" width="46" height="200"/>
+          <rect x="342" y="188" width="46" height="200"/>
+          <rect x="418" y="188" width="46" height="200"/>
+        </g>
+        <g stroke-width="2.5" opacity=".5">
+          <path d="M72 196v184M86 196v184M148 196v184M162 196v184M224 196v184M238 196v184M282 196v184M296 196v184M358 196v184M372 196v184M434 196v184M448 196v184"/>
+        </g>
+        <rect x="34" y="388" width="452" height="14" fill="#fff"/>
+        <rect x="18" y="402" width="484" height="18" fill="#fff"/>
+      </svg>
+
+      <div class="arch">
+        <img id="photo" src="" alt="Foto Fardan Irfi Mubarok" hidden>
+        <div class="ph" id="ph">F<small data-i18n="photo_ph">FOTO SEGERA DIPASANG</small></div>
+      </div>
+
+      <div class="bubble">
+        <svg viewBox="0 0 220 130" fill="#fff" stroke="#0a0a0a" stroke-width="4" stroke-linejoin="round">
+          <path d="M24 6H196Q214 6 214 24V78Q214 96 196 96H116L74 124 86 96H24Q6 96 6 78V24Q6 6 24 6Z"/>
+        </svg>
+        <span data-i18n="bubble">halo, saya Fardan 👋</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. ABOUT -->
+<section class="panel p-white" id="about">
+  <div class="about-grid">
+    <div>
+      <div class="eyebrow" data-i18n="e1">Tentang saya</div>
+      <h2 data-i18n-html="h_about">halo, saya<br>fardan.</h2>
+
+      <p class="lead" data-i18n-html="bio">
+        Saya adalah siswa <mark>SMKN Tembarak</mark> jurusan <mark>Rekayasa Perangkat Lunak (RPL)</mark> yang memiliki ketertarikan di bidang teknologi dan pemrograman. Saya senang belajar hal-hal baru, mengembangkan kemampuan, serta menambah pengalaman untuk mempersiapkan diri menghadapi dunia kerja.
+      </p>
+
+      <div class="chips">
+        <span>RPL</span>
+        <span>SMKN Tembarak</span>
+        <span data-i18n="chip3">Magang</span>
+        <span data-i18n="chip4">Desain</span>
       </div>
     </div>
 
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#0d0d10] px-6 py-4 space-y-2.5 text-sm text-zinc-300">
-      <a href="#tentang" class="block py-1 hover:text-white mobile-nav" data-i18n="nav_about">Tentang</a>
-      <a href="#pendidikan" class="block py-1 hover:text-white mobile-nav" data-i18n="nav_edu">Pendidikan</a>
-      <a href="#keahlian" class="block py-1 hover:text-white mobile-nav" data-i18n="nav_skills">Keahlian</a>
-      <a href="#portofolio" class="block py-1 hover:text-white mobile-nav" data-i18n="nav_portfolio">Portofolio</a>
-      <a href="#pencapaian" class="block py-1 hover:text-white mobile-nav" data-i18n="nav_achievements">Pencapaian</a>
-      <a href="#kontak" class="block py-1 hover:text-white mobile-nav" data-i18n="nav_contact">Kontak</a>
+    <div class="facts">
+      <div class="fact"><b>2024</b><span data-i18n="fa1">Mulai belajar di SMKN Tembarak</span></div>
+      <div class="fact"><b>RPL</b><span data-i18n="fa2">Rekayasa Perangkat Lunak</span></div>
+      <div class="fact"><b data-i18n="fa3b">Magang</b><span data-i18n="fa3">Peran dan tujuan saat ini</span></div>
     </div>
-  </header>
+  </div>
+</section>
 
-  <main id="top">
+<!-- 3. EDUCATION -->
+<section class="panel p-black" id="education">
+  <div class="eyebrow" data-i18n="e2">Perjalanan</div>
+  <h2 data-i18n-html="h_edu">riwayat<br>pendidikan.</h2>
 
-    <!-- HERO SECTION -->
-    <section class="pt-20 pb-20 md:pt-28 md:pb-24 border-b border-white/[0.08]">
-      <div class="max-w-5xl mx-auto px-6">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
-
-          <div class="md:col-span-8 space-y-6 reveal">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 bg-white/[0.03] text-xs text-zinc-300">
-              <span class="w-2 h-2 rounded-full bg-white"></span>
-              <span data-i18n="hero_role">Magang • SMKN Tembarak (RPL)</span>
-            </div>
-
-            <div class="space-y-2">
-              <p class="text-xs uppercase tracking-[0.2em] text-zinc-500" data-i18n="hero_kicker">
-                PROFIL PRIBADI &amp; PORTOFOLIO
-              </p>
-              <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-[1.1]">
-                Fardan Irfi Mubarok
-              </h1>
-              <p class="text-lg sm:text-xl text-zinc-400 font-normal">
-                <span data-i18n="hero_nickname_label">Nama panggilan:</span> <span class="text-white font-medium">Fardan</span>
-              </p>
-            </div>
-
-            <p class="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-2xl" data-i18n="hero_summary">
-              Siswa SMKN Tembarak jurusan Rekayasa Perangkat Lunak (RPL) yang memiliki ketertarikan di bidang teknologi, pemrograman, dan desain, serta terus belajar dan menambah pengalaman untuk menghadapi dunia kerja.
-            </p>
-
-            <div class="flex flex-wrap items-center gap-3.5 pt-1">
-              <a href="#kontak" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-black text-xs sm:text-sm font-semibold hover:bg-zinc-200 transition-colors">
-                <span data-i18n="cta_contact">Hubungi Fardan</span>
-                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-              </a>
-              <a href="#portofolio" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/20 text-white text-xs sm:text-sm font-medium hover:bg-white/[0.06] transition-colors">
-                <span data-i18n="cta_portfolio">Lihat Portofolio</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Profile Photo Slot (Sudah punya) -->
-          <div class="md:col-span-4 reveal" style="transition-delay: 100ms;">
-            <div class="minimal-card rounded-2xl p-4">
-              <div class="aspect-[4/5] rounded-xl overflow-hidden bg-zinc-900 border border-white/10">
-                <img
-                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80"
-                  alt="Foto Profil Fardan Irfi Mubarok"
-                  class="w-full h-full object-cover grayscale contrast-115"
-                />
-              </div>
-              <div class="mt-3.5 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
-                <span class="text-zinc-400" data-i18n="photo_status_label">Foto Profil</span>
-                <span class="text-white font-medium" data-i18n="photo_status_val">Siap Dipasang</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT ME SECTION -->
-    <section id="tentang" class="py-20 border-b border-white/[0.08]">
-      <div class="max-w-5xl mx-auto px-6">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
-          <div class="md:col-span-4 reveal">
-            <p class="text-xs uppercase tracking-[0.2em] text-zinc-500 mb-1.5">01</p>
-            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n="about_title">Tentang Saya</h2>
-          </div>
-
-          <div class="md:col-span-8 space-y-5 reveal" style="transition-delay: 80ms;">
-            <p class="text-base sm:text-lg text-zinc-200 leading-relaxed font-normal" data-i18n="about_p1">
-              Saya adalah siswa SMKN Tembarak jurusan Rekayasa Perangkat Lunak (RPL) yang memiliki ketertarikan di bidang teknologi dan pemrograman. Saya senang belajar hal-hal baru, mengembangkan kemampuan, serta menambah pengalaman untuk mempersiapkan diri menghadapi dunia kerja.
-            </p>
-            <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="about_p2">
-              Saat ini saya menjalani peran magang dengan fokus pada pembelajaran berkelanjutan, ketelitian dalam desain, dan kesiapan beradaptasi di lingkungan profesional.
-            </p>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-              <div class="minimal-card rounded-xl p-4">
-                <p class="text-[11px] uppercase tracking-wider text-zinc-500" data-i18n="meta_focus_lbl">Minat Utama</p>
-                <p class="text-sm font-semibold text-white mt-1" data-i18n="meta_focus_val">Teknologi &amp; Desain</p>
-              </div>
-              <div class="minimal-card rounded-xl p-4">
-                <p class="text-[11px] uppercase tracking-wider text-zinc-500" data-i18n="meta_exp_lbl">Pengalaman</p>
-                <p class="text-sm font-semibold text-white mt-1" data-i18n="meta_exp_val">Tahap Awal / Magang</p>
-              </div>
-              <div class="minimal-card rounded-xl p-4">
-                <p class="text-[11px] uppercase tracking-wider text-zinc-500" data-i18n="meta_target_lbl">Target Selesai</p>
-                <p class="text-sm font-semibold text-white mt-1" data-i18n="meta_target_val">Akhir PKL</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- EDUCATION & EXPERIENCE SECTION -->
-    <section id="pendidikan" class="py-20 border-b border-white/[0.08]">
-      <div class="max-w-5xl mx-auto px-6">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
-
-          <!-- Riwayat Pendidikan -->
-          <div class="md:col-span-6 space-y-6 reveal">
-            <div>
-              <p class="text-xs uppercase tracking-[0.2em] text-zinc-500 mb-1.5">02</p>
-              <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n="edu_title">Riwayat Pendidikan</h2>
-            </div>
-
-            <div class="border-l border-white/15 pl-6 space-y-7">
-              <div class="relative">
-                <span class="w-2.5 h-2.5 rounded-full bg-white absolute -left-[29.5px] top-1.5"></span>
-                <p class="text-xs text-zinc-400">2024 — <span data-i18n="edu_present">sekarang</span></p>
-                <h3 class="text-base font-semibold text-white mt-0.5">SMKN Tembarak</h3>
-                <p class="text-sm text-zinc-400" data-i18n="edu_smk">Jurusan Rekayasa Perangkat Lunak (RPL)</p>
-              </div>
-
-              <div class="relative">
-                <span class="w-2.5 h-2.5 rounded-full bg-zinc-600 absolute -left-[29.5px] top-1.5"></span>
-                <p class="text-xs text-zinc-500">2021 — 2024</p>
-                <h3 class="text-base font-semibold text-zinc-200 mt-0.5">MTs Menggoro</h3>
-                <p class="text-sm text-zinc-500" data-i18n="edu_mts">Pendidikan Menengah Pertama</p>
-              </div>
-
-              <div class="relative">
-                <span class="w-2.5 h-2.5 rounded-full bg-zinc-700 absolute -left-[29.5px] top-1.5"></span>
-                <p class="text-xs text-zinc-500">2015 — 2021</p>
-                <h3 class="text-base font-semibold text-zinc-200 mt-0.5">SD Negeri 2 Menggoro</h3>
-                <p class="text-sm text-zinc-500" data-i18n="edu_sd">Pendidikan Dasar</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Pengalaman Kerja / Magang / Organisasi -->
-          <div class="md:col-span-6 space-y-6 reveal" style="transition-delay: 80ms;">
-            <div>
-              <p class="text-xs uppercase tracking-[0.2em] text-zinc-500 mb-1.5">03</p>
-              <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n="exp_title">Pengalaman &amp; Organisasi</h2>
-            </div>
-
-            <div class="minimal-card rounded-2xl p-6 space-y-4">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs uppercase tracking-wider text-zinc-400 font-medium" data-i18n="exp_badge">Catatan Saat Ini</span>
-                <i data-lucide="info" class="w-4 h-4 text-zinc-500"></i>
-              </div>
-              <h3 class="text-lg font-semibold text-white" data-i18n="exp_heading">Fokus Pembelajaran &amp; Tahap Magang</h3>
-              <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="exp_desc">
-                Belum mengikuti organisasi serta belum memiliki riwayat pengalaman kerja atau magang sebelumnya. Saat ini berada pada tahap magang dan terus mengumpulkan pengalaman praktis selama masa PKL.
-              </p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS SECTION -->
-    <section id="keahlian" class="py-20 border-b border-white/[0.08]">
-      <div class="max-w-5xl mx-auto px-6">
-        <div class="mb-10 reveal">
-          <p class="text-xs uppercase tracking-[0.2em] text-zinc-500 mb-1.5">04</p>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n="skill_title">Keahlian</h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal" style="transition-delay: 80ms;">
-          <div class="minimal-card rounded-2xl p-7">
-            <div class="flex items-center justify-between mb-4">
-              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 text-white">
-                <i data-lucide="pen-tool" class="w-4 h-4"></i>
-              </span>
-              <span class="px-3 py-1 rounded-full border border-white/15 text-xs text-zinc-200 font-medium" data-i18n="skill_design_badge">
-                Desain: Menengah
-              </span>
-            </div>
-            <h3 class="text-lg font-semibold text-white mb-2" data-i18n="skill_design_title">Desain</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="skill_design_desc">
-              Memiliki kemampuan desain pada tingkat menengah dengan pendekatan tata letak yang rapi, sederhana, dan berfokus pada keterbacaan.
-            </p>
-          </div>
-
-          <div class="minimal-card rounded-2xl p-7">
-            <div class="flex items-center justify-between mb-4">
-              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 text-white">
-                <i data-lucide="code-2" class="w-4 h-4"></i>
-              </span>
-              <span class="px-3 py-1 rounded-full border border-white/15 text-xs text-zinc-300" data-i18n="skill_tech_badge">
-                RPL &amp; Eksplorasi
-              </span>
-            </div>
-            <h3 class="text-lg font-semibold text-white mb-2" data-i18n="skill_tech_title">Teknologi &amp; Pemrograman</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="skill_tech_desc">
-              Sedang mendalami dasar pemrograman dan pengembangan web di jurusan RPL SMKN Tembarak untuk mendukung karya portofolio ke depan.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PORTFOLIO SECTION (Belum Ada -> Siap Diisi Akhir PKL) -->
-    <section id="portofolio" class="py-20 border-b border-white/[0.08]">
-      <div class="max-w-5xl mx-auto px-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
-          <div>
-            <p class="text-xs uppercase tracking-[0.2em] text-zinc-500 mb-1.5">05</p>
-            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n="port_title">Portofolio &amp; Karya</h2>
-          </div>
-          <span class="text-xs text-zinc-400 border border-white/10 bg-zinc-900 px-3.5 py-1.5 rounded-full w-fit" data-i18n="port_status_badge">
-            Portofolio: Belum Ada • Target Akhir PKL
-          </span>
-        </div>
-
-        <div class="minimal-card rounded-2xl p-7 sm:p-8 reveal" style="transition-delay: 80ms;">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div class="space-y-2.5 max-w-2xl">
-              <p class="text-xs uppercase tracking-widest text-zinc-500" data-i18n="port_kicker">ARSIP KARYA MENDATANG</p>
-              <h3 class="text-xl font-semibold text-white" data-i18n="port_heading">Karya sedang disiapkan selama masa magang / PKL</h3>
-              <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="port_desc">
-                Saat ini karya yang dipajang belum tersedia. Proyek desain dan pengembangan web hasil pembelajaran serta kegiatan magang akan ditambahkan secara bertahap hingga target selesai pada akhir PKL.
-              </p>
-            </div>
-            <a href="#kontak" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 text-xs font-medium text-white hover:bg-white hover:text-black transition-colors shrink-0 w-fit">
-              <span data-i18n="port_cta">Tanyakan Info Terbaru</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ACHIEVEMENTS & CERTIFICATIONS SECTION -->
-    <section id="pencapaian" class="py-20 border-b border-white/[0.08]">
-      <div class="max-w-5xl mx-auto px-6">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
-          <div class="md:col-span-4 reveal">
-            <p class="text-xs uppercase tracking-[0.2em] text-zinc-500 mb-1.5">06</p>
-            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n="ach_title">Pencapaian &amp; Sertifikasi</h2>
-          </div>
-
-          <div class="md:col-span-8 space-y-4 reveal" style="transition-delay: 80ms;">
-            <div class="minimal-card rounded-xl p-5 flex items-start justify-between gap-4">
-              <div>
-                <h3 class="text-sm font-semibold text-white" data-i18n="ach_1_title">Pelajar Jurusan Rekayasa Perangkat Lunak (RPL)</h3>
-                <p class="text-xs text-zinc-400 mt-1" data-i18n="ach_1_sub">SMKN Tembarak (2024 — sekarang)</p>
-              </div>
-              <span class="text-xs text-zinc-400 shrink-0">RPL</span>
-            </div>
-
-            <div class="minimal-card rounded-xl p-5 flex items-start justify-between gap-4">
-              <div>
-                <h3 class="text-sm font-semibold text-white" data-i18n="ach_2_title">Tahap Pelaksanaan Magang / PKL</h3>
-                <p class="text-xs text-zinc-400 mt-1" data-i18n="ach_2_sub">Pengumpulan sertifikasi &amp; dokumentasi hasil kerja dijadwalkan hingga akhir PKL</p>
-              </div>
-              <span class="text-xs text-zinc-400 shrink-0" data-i18n="ach_2_tag">Proses</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT SECTION -->
-    <section id="kontak" class="py-20">
-      <div class="max-w-5xl mx-auto px-6">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
-
-          <!-- Contact Links -->
-          <div class="md:col-span-5 space-y-5 reveal">
-            <div>
-              <p class="text-xs uppercase tracking-[0.2em] text-zinc-500 mb-1.5">07</p>
-              <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n="contact_title">Kontak</h2>
-              <p class="text-sm text-zinc-400 mt-2 leading-relaxed" data-i18n="contact_desc">
-                Silakan hubungi Fardan melalui kontak berikut atau kirimkan pesan langsung lewat formulir.
-              </p>
-            </div>
-
-            <div class="space-y-3">
-              <a href="mailto:fardanirfi01@gmail.com" class="minimal-card rounded-xl p-4 flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3 min-w-0">
-                  <i data-lucide="mail" class="w-4 h-4 text-zinc-400 shrink-0"></i>
-                  <div class="min-w-0">
-                    <p class="text-[11px] text-zinc-500">Email</p>
-                    <p class="text-sm text-white truncate">fardanirfi01@gmail.com</p>
-                  </div>
-                </div>
-                <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-500 shrink-0"></i>
-              </a>
-
-              <a href="https://wa.me/6285150743093" target="_blank" rel="noopener noreferrer" class="minimal-card rounded-xl p-4 flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                  <i data-lucide="phone" class="w-4 h-4 text-zinc-400 shrink-0"></i>
-                  <div>
-                    <p class="text-[11px] text-zinc-500">WhatsApp</p>
-                    <p class="text-sm text-white">085150743093</p>
-                  </div>
-                </div>
-                <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-500 shrink-0"></i>
-              </a>
-
-              <a href="https://instagram.com/frdnirf_" target="_blank" rel="noopener noreferrer" class="minimal-card rounded-xl p-4 flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                  <i data-lucide="instagram" class="w-4 h-4 text-zinc-400 shrink-0"></i>
-                  <div>
-                    <p class="text-[11px] text-zinc-500">Instagram</p>
-                    <p class="text-sm text-white">@frdnirf_</p>
-                  </div>
-                </div>
-                <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-500 shrink-0"></i>
-              </a>
-            </div>
-          </div>
-
-          <!-- Contact Form -->
-          <div class="md:col-span-7 reveal" style="transition-delay: 80ms;">
-            <form id="contact-form" onsubmit="sendEmailForm(event)" class="minimal-card rounded-2xl p-6 sm:p-7 space-y-4">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="name" class="block text-xs text-zinc-400 mb-1.5" data-i18n="form_name">Nama</label>
-                  <input id="name" type="text" required placeholder="Nama Anda / Recruiter" class="w-full px-3.5 py-2.5 rounded-xl bg-[#09090b] border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-white" />
-                </div>
-                <div>
-                  <label for="email" class="block text-xs text-zinc-400 mb-1.5" data-i18n="form_email">Email</label>
-                  <input id="email" type="email" required placeholder="email@contoh.com" class="w-full px-3.5 py-2.5 rounded-xl bg-[#09090b] border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-white" />
-                </div>
-              </div>
-
-              <div>
-                <label for="message" class="block text-xs text-zinc-400 mb-1.5" data-i18n="form_msg">Pesan</label>
-                <textarea id="message" rows="4" required placeholder="Tulis pesan Anda..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#09090b] border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-white resize-none"></textarea>
-              </div>
-
-              <button type="submit" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black text-xs sm:text-sm font-semibold hover:bg-zinc-200 transition-colors">
-                <span data-i18n="form_btn">Kirim Pesan</span>
-                <i data-lucide="send" class="w-3.5 h-3.5"></i>
-              </button>
-
-              <p id="form-feedback" class="text-xs text-zinc-300 hidden pt-1"></p>
-            </form>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="border-t border-white/[0.08] py-7 text-xs text-zinc-500">
-    <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <p>© 2026 <span class="text-zinc-300">Fardan Irfi Mubarok</span> — SMKN Tembarak (RPL)</p>
-      <a href="#top" class="hover:text-white transition-colors" data-i18n="top_link">Kembali ke atas ↑</a>
+  <div class="edu">
+    <div class="step">
+      <div class="yr">2015 – 2021</div>
+      <h3>SD Negeri 2 Menggoro</h3>
+      <p data-i18n="ed1">Sekolah dasar</p>
     </div>
-  </footer>
 
-  <script>
-    lucide.createIcons();
+    <div class="step">
+      <div class="yr">2021 – 2024</div>
+      <h3>MTs Menggoro</h3>
+      <p data-i18n="ed2">Madrasah tsanawiyah</p>
+    </div>
 
-    // Mobile menu
-    const mobileToggle = document.getElementById('mobile-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-    mobileToggle.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-    document.querySelectorAll('.mobile-nav').forEach(el => {
-      el.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-    });
+    <div class="step cur">
+      <div class="yr">2024 – <span data-i18n="now">sekarang</span></div>
+      <h3>SMKN Tembarak</h3>
+      <p data-i18n="ed3">Jurusan Rekayasa Perangkat Lunak (RPL)</p>
+      <span class="pill" data-i18n="active">sedang ditempuh</span>
+    </div>
+  </div>
+</section>
 
-    // Scroll reveal
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
-      });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+<!-- 4. SKILLS -->
+<section class="panel p-white" id="skills">
+  <div class="eyebrow" data-i18n="e3">Keahlian</div>
+  <h2 data-i18n-html="h_skill">keahlian<br>saya.</h2>
 
-    // Bilingual support (ID / EN)
-    const i18n = {
-      id: {
-        nav_about: "Tentang",
-        nav_edu: "Pendidikan",
-        nav_skills: "Keahlian",
-        nav_portfolio: "Portofolio",
-        nav_achievements: "Pencapaian",
-        nav_contact: "Kontak",
-        hero_role: "Magang • SMKN Tembarak (RPL)",
-        hero_kicker: "PROFIL PRIBADI & PORTOFOLIO",
-        hero_nickname_label: "Nama panggilan:",
-        hero_summary: "Siswa SMKN Tembarak jurusan Rekayasa Perangkat Lunak (RPL) yang memiliki ketertarikan di bidang teknologi, pemrograman, dan desain, serta terus belajar dan menambah pengalaman untuk menghadapi dunia kerja.",
-        cta_contact: "Hubungi Fardan",
-        cta_portfolio: "Lihat Portofolio",
-        photo_status_label: "Foto Profil",
-        photo_status_val: "Siap Dipasang",
-        about_title: "Tentang Saya",
-        about_p1: "Saya adalah siswa SMKN Tembarak jurusan Rekayasa Perangkat Lunak (RPL) yang memiliki ketertarikan di bidang teknologi dan pemrograman. Saya senang belajar hal-hal baru, mengembangkan kemampuan, serta menambah pengalaman untuk mempersiapkan diri menghadapi dunia kerja.",
-        about_p2: "Saat ini saya menjalani peran magang dengan fokus pada pembelajaran berkelanjutan, ketelitian dalam desain, dan kesiapan beradaptasi di lingkungan profesional.",
-        meta_focus_lbl: "Minat Utama",
-        meta_focus_val: "Teknologi & Desain",
-        meta_exp_lbl: "Pengalaman",
-        meta_exp_val: "Tahap Awal / Magang",
-        meta_target_lbl: "Target Selesai",
-        meta_target_val: "Akhir PKL",
-        edu_title: "Riwayat Pendidikan",
-        edu_present: "sekarang",
-        edu_smk: "Jurusan Rekayasa Perangkat Lunak (RPL)",
-        edu_mts: "Pendidikan Menengah Pertama",
-        edu_sd: "Pendidikan Dasar",
-        exp_title: "Pengalaman & Organisasi",
-        exp_badge: "Catatan Saat Ini",
-        exp_heading: "Fokus Pembelajaran & Tahap Magang",
-        exp_desc: "Belum mengikuti organisasi serta belum memiliki riwayat pengalaman kerja atau magang sebelumnya. Saat ini berada pada tahap magang dan terus mengumpulkan pengalaman praktis selama masa PKL.",
-        skill_title: "Keahlian",
-        skill_design_badge: "Desain: Menengah",
-        skill_design_title: "Desain",
-        skill_design_desc: "Memiliki kemampuan desain pada tingkat menengah dengan pendekatan tata letak yang rapi, sederhana, dan berfokus pada keterbacaan.",
-        skill_tech_badge: "RPL & Eksplorasi",
-        skill_tech_title: "Teknologi & Pemrograman",
-        skill_tech_desc: "Sedang mendalami dasar pemrograman dan pengembangan web di jurusan RPL SMKN Tembarak untuk mendukung karya portofolio ke depan.",
-        port_title: "Portofolio & Karya",
-        port_status_badge: "Portofolio: Belum Ada • Target Akhir PKL",
-        port_kicker: "ARSIP KARYA MENDATANG",
-        port_heading: "Karya sedang disiapkan selama masa magang / PKL",
-        port_desc: "Saat ini karya yang dipajang belum tersedia. Proyek desain dan pengembangan web hasil pembelajaran serta kegiatan magang akan ditambahkan secara bertahap hingga target selesai pada akhir PKL.",
-        port_cta: "Tanyakan Info Terbaru",
-        ach_title: "Pencapaian & Sertifikasi",
-        ach_1_title: "Pelajar Jurusan Rekayasa Perangkat Lunak (RPL)",
-        ach_1_sub: "SMKN Tembarak (2024 — sekarang)",
-        ach_2_title: "Tahap Pelaksanaan Magang / PKL",
-        ach_2_sub: "Pengumpulan sertifikasi & dokumentasi hasil kerja dijadwalkan hingga akhir PKL",
-        ach_2_tag: "Proses",
-        contact_title: "Kontak",
-        contact_desc: "Silakan hubungi Fardan melalui kontak berikut atau kirimkan pesan langsung lewat formulir.",
-        form_name: "Nama",
-        form_email: "Email",
-        form_msg: "Pesan",
-        form_btn: "Kirim Pesan",
-        top_link: "Kembali ke atas ↑"
-      },
-      en: {
-        nav_about: "About",
-        nav_edu: "Education",
-        nav_skills: "Skills",
-        nav_portfolio: "Portfolio",
-        nav_achievements: "Achievements",
-        nav_contact: "Contact",
-        hero_role: "Internship • SMKN Tembarak (Software Engineering)",
-        hero_kicker: "PERSONAL PROFILE & PORTFOLIO",
-        hero_nickname_label: "Nickname:",
-        hero_summary: "A Software Engineering (RPL) student at SMKN Tembarak interested in technology, programming, and design, eager to learn new things, build skills, and gain experience for the workforce.",
-        cta_contact: "Contact Fardan",
-        cta_portfolio: "View Portfolio",
-        photo_status_label: "Profile Photo",
-        photo_status_val: "Ready to Insert",
-        about_title: "About Me",
-        about_p1: "I am a Software Engineering (RPL) student at SMKN Tembarak with an interest in technology and programming. I enjoy learning new things, developing my skills, and gaining experience to prepare for the world of work.",
-        about_p2: "I am currently in an internship stage focused on continuous learning, visual care in design, and adapting to professional environments.",
-        meta_focus_lbl: "Core Interest",
-        meta_focus_val: "Tech & Design",
-        meta_exp_lbl: "Experience",
-        meta_exp_val: "Early Stage / Internship",
-        meta_target_lbl: "Target Completion",
-        meta_target_val: "End of Internship",
-        edu_title: "Education History",
-        edu_present: "present",
-        edu_smk: "Software Engineering (RPL)",
-        edu_mts: "Junior High School",
-        edu_sd: "Elementary School",
-        exp_title: "Experience & Organizations",
-        exp_badge: "Current Note",
-        exp_heading: "Learning Focus & Internship Stage",
-        exp_desc: "Not currently part of an organization and no prior work or internship experience yet. Currently participating in internship (PKL) and building practical experience along the way.",
-        skill_title: "Skills",
-        skill_design_badge: "Design: Intermediate",
-        skill_design_title: "Design",
-        skill_design_desc: "Intermediate design skills with a clean, minimalist layout approach focused on clarity and readability.",
-        skill_tech_badge: "RPL & Exploration",
-        skill_tech_title: "Technology & Programming",
-        skill_tech_desc: "Exploring programming fundamentals and web development in the RPL program at SMKN Tembarak to support upcoming portfolio work.",
-        port_title: "Portfolio & Work",
-        port_status_badge: "Portfolio: Not Yet Available • Target End of PKL",
-        port_kicker: "UPCOMING WORK ARCHIVE",
-        port_heading: "Projects being prepared during internship / PKL",
-        port_desc: "No published projects yet. Design and web projects from coursework and internship activities will be added gradually up to the target completion at the end of PKL.",
-        port_cta: "Ask for Updates",
-        ach_title: "Achievements & Certifications",
-        ach_1_title: "Software Engineering (RPL) Student",
-        ach_1_sub: "SMKN Tembarak (2024 — present)",
-        ach_2_title: "Internship (PKL) Stage",
-        ach_2_sub: "Certifications and work documentation scheduled through the end of internship",
-        ach_2_tag: "In Progress",
-        contact_title: "Contact",
-        contact_desc: "Reach out to Fardan via the links below or send a message directly using the form.",
-        form_name: "Name",
-        form_email: "Email",
-        form_msg: "Message",
-        form_btn: "Send Message",
-        top_link: "Back to top ↑"
-      }
-    };
+  <div class="skg">
+    <div class="skc a">
+      <div>
+        <h3 data-i18n="s1">Desain</h3>
+        <p class="d" data-i18n="s1d">Keahlian utama yang saya tonjolkan saat ini.</p>
+      </div>
 
-    let currentLang = 'id';
+      <div>
+        <div class="lv">
+          <i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+        </div>
+        <div class="lvt">
+          <span data-i18n="lv_l">Tingkat</span>
+          <b data-i18n="lv_mid">Menengah</b>
+        </div>
+      </div>
+    </div>
 
-    function setLang(lang) {
-      currentLang = lang;
-      document.documentElement.lang = lang;
-      const btnId = document.getElementById('btn-id');
-      const btnEn = document.getElementById('btn-en');
+    <div class="skc b">
+      <div>
+        <h3 data-i18n="s2">Teknologi &amp; pemrograman</h3>
+        <p class="d" data-i18n="s2d">Ketertarikan yang terus saya pelajari di jurusan RPL.</p>
+      </div>
+      <div class="lvt">
+        <span data-i18n="s2t">Sedang dipelajari</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-      if (lang === 'id') {
-        btnId.className = "px-2.5 py-1 rounded-full bg-white text-black transition-colors";
-        btnEn.className = "px-2.5 py-1 rounded-full text-zinc-400 hover:text-white transition-colors";
-      } else {
-        btnEn.className = "px-2.5 py-1 rounded-full bg-white text-black transition-colors";
-        btnId.className = "px-2.5 py-1 rounded-full text-zinc-400 hover:text-white transition-colors";
-      }
+<!-- 5. WORK -->
+<section class="panel p-red" id="work">
+  <div class="eyebrow" data-i18n="e4">Karya &amp; pencapaian</div>
+  <h2 data-i18n-html="h_work">karya &amp;<br>pencapaian.</h2>
 
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (i18n[lang][key]) el.textContent = i18n[lang][key];
-      });
+  <div class="wg">
+    <div class="wc">
+      <div>
+        <div class="n">01</div>
+        <h3 data-i18n="w1">Portofolio karya</h3>
+        <p data-i18n="w1d">Belum ada karya yang dipajang. Akan ditambahkan di sini.</p>
+      </div>
+      <span class="pill" data-i18n="soon">segera hadir</span>
+    </div>
+
+    <div class="wc dark">
+      <div>
+        <div class="n">02</div>
+        <h3 data-i18n="w2">Sertifikasi &amp; penghargaan</h3>
+        <p data-i18n="w2d">Belum ada. Bagian ini disiapkan untuk pencapaian ke depan.</p>
+      </div>
+      <span class="pill" data-i18n="soon">segera hadir</span>
+    </div>
+
+    <div class="wc">
+      <div>
+        <div class="n">03</div>
+        <h3 data-i18n="w3">Pengalaman kerja &amp; magang</h3>
+        <p data-i18n="w3d">Belum ada pengalaman kerja atau organisasi. PKL akan menjadi langkah pertama.</p>
+      </div>
+      <span class="pill" data-i18n="soon">segera hadir</span>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CONTACT -->
+<section class="panel p-black" id="contact">
+  <div class="cg">
+    <div>
+      <div class="eyebrow" data-i18n="e5">Kontak</div>
+      <h2 data-i18n-html="h_ct" style="margin-bottom:10px">mari<br>terhubung.</h2>
+
+      <ul class="cl">
+        <li>
+          <a href="https://wa.me/6285150743093" target="_blank" rel="noopener">
+            <span><small>WhatsApp</small><b>0851-5074-3093</b></span>
+            <span class="ar">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:fardanirfi01@gmail.com">
+            <span><small>Email</small><b>fardanirfi01@gmail.com</b></span>
+            <span class="ar">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://instagram.com/frdnirf_" target="_blank" rel="noopener">
+            <span><small>Instagram</small><b>@frdnirf_</b></span>
+            <span class="ar">↗</span>
+          </a>
+        </li>
+      </ul>
+
+      <p class="foot">© <span id="yr"></span> Fardan Irfi Mubarok</p>
+    </div>
+
+    <form class="cf" id="form">
+      <label for="nm" data-i18n="f_name">Nama</label>
+      <input id="nm" required autocomplete="name">
+
+      <label for="msg" data-i18n="f_msg">Pesan</label>
+      <textarea id="msg" required></textarea>
+
+      <button class="btn" type="submit">
+        <span data-i18n="f_send">Kirim lewat WhatsApp</span> →
+      </button>
+
+      <p class="note" data-i18n="f_note">Pesan akan terbuka di WhatsApp Fardan, tinggal tekan kirim.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- SLIDE CONTROLS -->
+<div class="ctrl">
+  <div class="cnt"><b id="cur">01</b> / 06</div>
+  <div class="dots" id="dots"></div>
+
+  <div class="arrows">
+    <button id="prev" aria-label="Sebelumnya">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 12H4M11 5l-7 7 7 7"/>
+      </svg>
+    </button>
+
+    <button id="next" aria-label="Berikutnya">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 12h16M13 5l7 7-7 7"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+</div><!-- /.device-shell -->
+
+<script>
+const T = {
+  id:{
+    banner:"🎓 Fardan terbuka untuk kesempatan magang & PKL — hubungi saya",
+    n1:"Tentang",n2:"Pendidikan",n3:"Keahlian",n4:"Karya",n5:"Kontak",
+    h1:"siap belajar,<br>siap bekerja.",
+    sub:"Siswa RPL · SMKN Tembarak",
+    role:"magang / PKL",
+    ph:"Tulis pesan untuk Fardan",
+    offer:"<b>Tujuan:</b> lamaran magang & kerja",
+    photo_ph:"FOTO SEGERA DIPASANG",
+    bubble:"halo, saya Fardan 👋",
+    e1:"Tentang saya",
+    h_about:"halo, saya<br>fardan.",
+    bio:"Saya adalah siswa <mark>SMKN Tembarak</mark> jurusan <mark>Rekayasa Perangkat Lunak (RPL)</mark> yang memiliki ketertarikan di bidang teknologi dan pemrograman. Saya senang belajar hal-hal baru, mengembangkan kemampuan, serta menambah pengalaman untuk mempersiapkan diri menghadapi dunia kerja.",
+    chip3:"Magang",chip4:"Desain",
+    fa1:"Mulai belajar di SMKN Tembarak",
+    fa2:"Rekayasa Perangkat Lunak",
+    fa3b:"Magang",fa3:"Peran dan tujuan saat ini",
+    e2:"Perjalanan",
+    h_edu:"riwayat<br>pendidikan.",
+    ed1:"Sekolah dasar",
+    ed2:"Madrasah tsanawiyah",
+    ed3:"Jurusan Rekayasa Perangkat Lunak (RPL)",
+    now:"sekarang",
+    active:"sedang ditempuh",
+    e3:"Keahlian",
+    h_skill:"keahlian<br>saya.",
+    s1:"Desain",
+    s1d:"Keahlian utama yang saya tonjolkan saat ini.",
+    lv_l:"Tingkat",
+    lv_mid:"Menengah",
+    s2:"Teknologi & pemrograman",
+    s2d:"Ketertarikan yang terus saya pelajari di jurusan RPL.",
+    s2t:"Sedang dipelajari",
+    e4:"Karya & pencapaian",
+    h_work:"karya &<br>pencapaian.",
+    w1:"Portofolio karya",
+    w1d:"Belum ada karya yang dipajang. Akan ditambahkan di sini.",
+    w2:"Sertifikasi & penghargaan",
+    w2d:"Belum ada. Bagian ini disiapkan untuk pencapaian ke depan.",
+    w3:"Pengalaman kerja & magang",
+    w3d:"Belum ada pengalaman kerja atau organisasi. PKL akan menjadi langkah pertama.",
+    soon:"segera hadir",
+    e5:"Kontak",
+    h_ct:"mari<br>terhubung.",
+    f_name:"Nama",
+    f_msg:"Pesan",
+    f_send:"Kirim lewat WhatsApp",
+    f_note:"Pesan akan terbuka di WhatsApp Fardan, tinggal tekan kirim.",
+    wa_hi:"Halo Fardan, saya"
+  },
+
+  en:{
+    banner:"🎓 Fardan is open to internship opportunities — get in touch",
+    n1:"About",n2:"Education",n3:"Skills",n4:"Work",n5:"Contact",
+    h1:"ready to learn,<br>ready to work.",
+    sub:"RPL student · SMKN Tembarak",
+    role:"internship",
+    ph:"Write a message to Fardan",
+    offer:"<b>Goal:</b> internship & job applications",
+    photo_ph:"PHOTO COMING SOON",
+    bubble:"hi, I'm Fardan 👋",
+    e1:"About me",
+    h_about:"hi, i'm<br>fardan.",
+    bio:"I am a student at <mark>SMKN Tembarak</mark> majoring in <mark>Software Engineering (RPL)</mark> with an interest in technology and programming. I enjoy learning new things, developing my skills, and gaining experience to prepare myself for the working world.",
+    chip3:"Internship",chip4:"Design",
+    fa1:"Started studying at SMKN Tembarak",
+    fa2:"Software Engineering",
+    fa3b:"Intern",fa3:"Current role and goal",
+    e2:"The journey",
+    h_edu:"education<br>history.",
+    ed1:"Elementary school",
+    ed2:"Islamic junior high school",
+    ed3:"Software Engineering (RPL) major",
+    now:"present",
+    active:"in progress",
+    e3:"Skills",
+    h_skill:"my<br>skills.",
+    s1:"Design",
+    s1d:"The main skill I highlight right now.",
+    lv_l:"Level",
+    lv_mid:"Intermediate",
+    s2:"Technology & programming",
+    s2d:"An interest I keep learning in the RPL major.",
+    s2t:"Learning",
+    e4:"Work & achievements",
+    h_work:"work &<br>achievements.",
+    w1:"Portfolio",
+    w1d:"No work to showcase yet. It will be added here.",
+    w2:"Certifications & awards",
+    w2d:"None yet. This section is reserved for future achievements.",
+    w3:"Work & internship experience",
+    w3d:"No work or organization experience yet. The internship will be the first step.",
+    soon:"coming soon",
+    e5:"Contact",
+    h_ct:"let's<br>connect.",
+    f_name:"Name",
+    f_msg:"Message",
+    f_send:"Send via WhatsApp",
+    f_note:"Your message opens in Fardan's WhatsApp, just press send.",
+    wa_hi:"Hello Fardan, I'm"
+  }
+};
+
+const PHOTO = ""; // Isi nama file foto, contoh: "foto-fardan.jpg"
+const WA = "6285150743093";
+
+let lang = "id";
+
+try {
+  const s = localStorage.getItem("lang");
+  if (s === "en" || s === "id") lang = s;
+} catch(e){}
+
+/* LANGUAGE */
+function apply(){
+  const d = T[lang];
+
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll("[data-i18n]").forEach(e=>{
+    const k = e.dataset.i18n;
+    if(d[k] !== undefined) e.textContent = d[k];
+  });
+
+  document.querySelectorAll("[data-i18n-html]").forEach(e=>{
+    const k = e.dataset.i18nHtml;
+    if(d[k] !== undefined) e.innerHTML = d[k];
+  });
+
+  document.querySelectorAll("[data-i18n-ph]").forEach(e=>{
+    const k = e.dataset.i18nPh;
+    if(d[k] !== undefined) e.placeholder = d[k];
+  });
+
+  document.getElementById("lang").textContent = lang === "id" ? "EN" : "ID";
+
+  document.title = "Fardan Irfi Mubarok — " +
+    (lang === "id" ? "Siswa RPL SMKN Tembarak" : "RPL Student, SMKN Tembarak");
+}
+
+document.getElementById("lang").onclick = ()=>{
+  lang = lang === "id" ? "en" : "id";
+
+  try {
+    localStorage.setItem("lang",lang);
+  } catch(e){}
+
+  apply();
+};
+
+/* MOBILE MENU */
+document.getElementById("burger").onclick = ()=>{
+  document.getElementById("links").classList.toggle("open");
+};
+
+/* PROFILE PHOTO */
+if(PHOTO){
+  const i = document.getElementById("photo");
+  i.src = PHOTO;
+  i.hidden = false;
+  document.getElementById("ph").hidden = true;
+}
+
+/* HORIZONTAL NAVIGATION */
+const track = document.getElementById("track");
+const panels = [...track.querySelectorAll(".panel")];
+const dotsEl = document.getElementById("dots");
+
+let cur = 0;
+let lock = false;
+
+/* CREATE SLIDE INDICATORS */
+panels.forEach((p,i)=>{
+  const b = document.createElement("button");
+  b.setAttribute("aria-label","Panel " + (i+1));
+  b.onclick = ()=>goTo(i);
+  dotsEl.appendChild(b);
+});
+
+/* GO TO SLIDE */
+function goTo(i){
+  i = Math.max(0,Math.min(panels.length-1,i));
+
+  track.scrollTo({
+    left:panels[i].offsetLeft,
+    behavior:"smooth"
+  });
+
+  document.getElementById("links").classList.remove("open");
+}
+
+/* UPDATE ACTIVE SLIDE */
+function setActive(i){
+  cur = i;
+
+  document.getElementById("cur").textContent =
+    String(i+1).padStart(2,"0");
+
+  [...dotsEl.children].forEach((b,k)=>{
+    b.classList.toggle("on",k===i);
+  });
+
+  document.querySelectorAll("#links a").forEach(a=>{
+    a.classList.toggle("on",+a.dataset.go===i);
+  });
+
+  document.getElementById("prev").disabled = i===0;
+  document.getElementById("next").disabled = i===panels.length-1;
+}
+
+/* DETECT CURRENT SLIDE */
+track.addEventListener("scroll",()=>{
+  let best = 0;
+  let d = 1e9;
+
+  panels.forEach((p,k)=>{
+    const x = Math.abs(p.offsetLeft-track.scrollLeft);
+
+    if(x<d){
+      d=x;
+      best=k;
     }
+  });
 
-    function sendEmailForm(e) {
-      e.preventDefault();
-      const name = document.getElementById('name').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const message = document.getElementById('message').value.trim();
-      const feedback = document.getElementById('form-feedback');
+  if(best!==cur) setActive(best);
+},{passive:true});
 
-      const subject = encodeURIComponent(`Pesan untuk Fardan dari ${name}`);
-      const body = encodeURIComponent(`Nama: ${name}\nEmail: ${email}\n\nPesan:\n${message}`);
-      window.location.href = `mailto:fardanirfi01@gmail.com?subject=${subject}&body=${body}`;
+/* NAVIGATION LINKS */
+document.querySelectorAll("[data-go]").forEach(a=>{
+  a.addEventListener("click",e=>{
+    e.preventDefault();
+    goTo(+a.dataset.go);
+  });
+});
 
-      feedback.classList.remove('hidden');
-      feedback.textContent = currentLang === 'id'
-        ? "Aplikasi email dibuka untuk mengirim pesan ke fardanirfi01@gmail.com."
-        : "Email client opened to send your message to fardanirfi01@gmail.com.";
-    }
-  </script>
+/* ARROW BUTTONS */
+document.getElementById("prev").onclick = ()=>goTo(cur-1);
+document.getElementById("next").onclick = ()=>goTo(cur+1);
+
+/* MOUSE WHEEL TO HORIZONTAL SLIDE */
+track.addEventListener("wheel",e=>{
+  if(Math.abs(e.deltaX)>Math.abs(e.deltaY)) return;
+
+  const p = e.target.closest(".panel");
+  const dy = e.deltaY;
+
+  const canScroll = p &&
+    p.scrollHeight>p.clientHeight+2 &&
+    (
+      (dy>0 && p.scrollTop+p.clientHeight<p.scrollHeight-2) ||
+      (dy<0 && p.scrollTop>0)
+    );
+
+  if(canScroll) return;
+
+  e.preventDefault();
+
+  if(lock || Math.abs(dy)<8) return;
+
+  lock = true;
+
+  goTo(cur+(dy>0?1:-1));
+
+  setTimeout(()=>{
+    lock = false;
+  },700);
+
+},{passive:false});
+
+/* KEYBOARD NAVIGATION */
+document.addEventListener("keydown",e=>{
+  if(/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+
+  if(e.key==="ArrowRight") goTo(cur+1);
+  if(e.key==="ArrowLeft") goTo(cur-1);
+});
+
+/* WHATSAPP FORM */
+function wa(text){
+  window.open(
+    "https://wa.me/"+WA+"?text="+encodeURIComponent(text),
+    "_blank",
+    "noopener"
+  );
+}
+
+/* CONTACT FORM */
+document.getElementById("form").addEventListener("submit",e=>{
+  e.preventDefault();
+
+  const d = T[lang];
+  const n = document.getElementById("nm").value.trim();
+  const m = document.getElementById("msg").value.trim();
+
+  wa(d.wa_hi+" "+n+".\n\n"+m);
+});
+
+/* QUICK MESSAGE FORM */
+document.getElementById("qf").addEventListener("submit",e=>{
+  e.preventDefault();
+
+  wa(document.getElementById("qmsg").value.trim());
+});
+
+/* FOOTER YEAR */
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+/* INITIALIZE */
+apply();
+setActive(0);
+
+</script>
 </body>
 </html>
