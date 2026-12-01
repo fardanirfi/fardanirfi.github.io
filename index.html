@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hasan Pratama (Tama) — Portofolio & Profil Pribadi</title>
-  <meta name="description" content="Website profil pribadi dan CV online Hasan Pratama (Tama), siswa kelas 12 Rekayasa Perangkat Lunak (RPL) SMKN Tembarak dengan minat pada Desain Visual dan JavaScript." />
-  
-  <!-- Google Fonts: Space Grotesk & Plus Jakarta Sans -->
+  <title>Fardan Irfi Mubarok (Fardan) — Profil Pribadi & Portofolio</title>
+  <meta name="description" content="Website profil pribadi Fardan Irfi Mubarok (Fardan), siswa SMKN Tembarak jurusan Rekayasa Perangkat Lunak (RPL) dengan ketertarikan pada teknologi, pemrograman, dan desain." />
+
+  <!-- Google Fonts: Poppins -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
+
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -22,16 +22,14 @@
       theme: {
         extend: {
           fontFamily: {
-            display: ['"Space Grotesk"', 'sans-serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
+            sans: ['"Poppins"', 'sans-serif'],
+            display: ['"Poppins"', 'sans-serif'],
           },
           colors: {
-            obsidian: '#0a0a0a',
-            charcoal: '#111111',
-            graphite: '#18181b',
-            ash: '#27272a',
-            silver: '#a1a1aa',
+            voidblack: '#09090b',
+            surface: '#111114',
+            elevated: '#18181c',
+            line: 'rgba(255, 255, 255, 0.09)',
           }
         }
       }
@@ -39,277 +37,134 @@
   </script>
 
   <style>
-    :root {
-      --bg-primary: #0a0a0a;
-      --bg-secondary: #111111;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(255, 255, 255, 0.22);
-      --mouse-x: 50vw;
-      --mouse-y: 50vh;
-    }
-
     body {
-      background-color: var(--bg-primary);
+      background-color: #09090b;
       color: #f4f4f5;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Poppins', sans-serif;
       overflow-x: hidden;
     }
 
-    /* Ambient Cursor Spotlight */
-    .cursor-glow {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      background: radial-gradient(
-        600px circle at var(--mouse-x) var(--mouse-y),
-        rgba(255, 255, 255, 0.035),
-        transparent 70%
-      );
+    .minimal-card {
+      background: rgba(17, 17, 20, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
     }
 
-    /* Subtle Architectural Grid Overlay */
-    .bg-grid-pattern {
-      background-size: 64px 64px;
-      background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-    }
-
-    /* Editorial Card & Spotlight Border Effect */
-    .editorial-card {
-      position: relative;
-      background: rgba(17, 17, 17, 0.85);
-      border: 1px solid var(--border-subtle);
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, background-color 0.35s ease;
-    }
-
-    .editorial-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1px;
-      background: radial-gradient(
-        350px circle at var(--card-x, 50%) var(--card-y, 50%),
-        rgba(255, 255, 255, 0.25),
-        transparent 60%
-      );
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.4s ease;
-    }
-
-    .editorial-card:hover::before {
-      opacity: 1;
-    }
-
-    .editorial-card:hover {
-      border-color: var(--border-hover);
+    .minimal-card:hover {
+      border-color: rgba(255, 255, 255, 0.24);
+      background: rgba(24, 24, 28, 0.95);
       transform: translateY(-2px);
     }
 
-    /* Reveal Animation */
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(18px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
     }
 
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
-
-    /* Typewriter Blinking Cursor */
-    .typing-cursor {
-      display: inline-block;
-      width: 2px;
-      height: 1.1em;
-      background-color: #ffffff;
-      margin-left: 3px;
-      vertical-align: middle;
-      animation: blink 0.9s infinite;
-    }
-
-    @keyframes blink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-
-    /* Marquee Strip */
-    @keyframes marquee {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
-    }
-    .animate-marquee {
-      display: flex;
-      width: max-content;
-      animation: marquee 28s linear infinite;
-    }
-    .animate-marquee:hover {
-      animation-play-state: paused;
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0a0a0a;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #27272a;
-      border-radius: 3px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #3f3f46;
-    }
   </style>
 </head>
 <body class="antialiased selection:bg-white selection:text-black">
 
-  <!-- Ambient Cursor Light -->
-  <div class="cursor-glow" aria-hidden="true"></div>
-
-  <!-- Minimalist Sticky Navigation -->
-  <header class="fixed top-0 left-0 right-0 z-50 border-b border-white/[0.07] bg-[#0a0a0a]/80 backdrop-blur-xl">
-    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <!-- Brand / Monogram -->
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-50 border-b border-white/[0.08] bg-[#09090b]/85 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
       <a href="#top" class="flex items-center gap-3 group">
-        <span class="w-8 h-8 rounded-full border border-white/25 flex items-center justify-center font-display font-bold text-xs tracking-wider text-white group-hover:bg-white group-hover:text-black transition-all duration-300">
-          HP
+        <span class="w-8 h-8 rounded-full border border-white/25 flex items-center justify-center text-xs font-semibold tracking-wider text-white group-hover:bg-white group-hover:text-black transition-colors">
+          FI
         </span>
-        <div class="flex flex-col">
-          <span class="font-display font-semibold text-sm tracking-tight text-white leading-none">
-            TAMA<span class="text-zinc-500">.</span>
-          </span>
-          <span class="text-[10px] font-mono text-zinc-500 hidden sm:inline-block mt-0.5" id="local-clock">
-            TMG • --:-- WIB
-          </span>
-        </div>
+        <span class="font-semibold text-sm tracking-tight text-white">Fardan<span class="text-zinc-500">.</span></span>
       </a>
 
-      <!-- Desktop Menu -->
-      <nav class="hidden md:flex items-center gap-8 text-xs font-medium tracking-wide text-zinc-400">
+      <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-zinc-400">
         <a href="#tentang" class="hover:text-white transition-colors" data-i18n="nav_about">Tentang</a>
-        <a href="#pendidikan" class="hover:text-white transition-colors" data-i18n="nav_edu">Pendidikan & Organisasi</a>
+        <a href="#pendidikan" class="hover:text-white transition-colors" data-i18n="nav_edu">Pendidikan</a>
         <a href="#keahlian" class="hover:text-white transition-colors" data-i18n="nav_skills">Keahlian</a>
-        <a href="#karya" class="hover:text-white transition-colors" data-i18n="nav_work">Portofolio</a>
+        <a href="#portofolio" class="hover:text-white transition-colors" data-i18n="nav_portfolio">Portofolio</a>
         <a href="#pencapaian" class="hover:text-white transition-colors" data-i18n="nav_achievements">Pencapaian</a>
         <a href="#kontak" class="hover:text-white transition-colors" data-i18n="nav_contact">Kontak</a>
       </nav>
 
-      <!-- Actions: Language Switcher & Mobile Menu Toggle -->
-      <div class="flex items-center gap-3">
-        <div class="inline-flex items-center rounded-full border border-white/15 bg-zinc-900/90 p-0.5 text-[11px] font-semibold">
-          <button id="btn-lang-id" onclick="setLanguage('id')" class="px-2.5 py-1 rounded-full bg-white text-black transition-all">ID</button>
-          <button id="btn-lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full text-zinc-400 hover:text-white transition-all">EN</button>
+      <div class="flex items-center gap-2.5">
+        <div class="inline-flex items-center rounded-full border border-white/15 bg-zinc-900 p-0.5 text-[11px] font-medium">
+          <button id="btn-id" onclick="setLang('id')" class="px-2.5 py-1 rounded-full bg-white text-black transition-colors">ID</button>
+          <button id="btn-en" onclick="setLang('en')" class="px-2.5 py-1 rounded-full text-zinc-400 hover:text-white transition-colors">EN</button>
         </div>
 
-        <button id="mobile-menu-btn" aria-label="Menu" class="md:hidden p-2 text-zinc-400 hover:text-white border border-white/10 rounded-lg">
+        <button id="mobile-toggle" aria-label="Menu" class="md:hidden p-2 rounded-lg border border-white/10 text-zinc-400 hover:text-white">
           <i data-lucide="menu" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#0d0d0d] px-6 py-5 space-y-3 text-sm text-zinc-300">
-      <a href="#tentang" class="block py-1 hover:text-white mobile-link" data-i18n="nav_about">Tentang</a>
-      <a href="#pendidikan" class="block py-1 hover:text-white mobile-link" data-i18n="nav_edu">Pendidikan & Organisasi</a>
-      <a href="#keahlian" class="block py-1 hover:text-white mobile-link" data-i18n="nav_skills">Keahlian</a>
-      <a href="#karya" class="block py-1 hover:text-white mobile-link" data-i18n="nav_work">Portofolio</a>
-      <a href="#pencapaian" class="block py-1 hover:text-white mobile-link" data-i18n="nav_achievements">Pencapaian</a>
-      <a href="#kontak" class="block py-1 hover:text-white mobile-link" data-i18n="nav_contact">Kontak</a>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#0d0d10] px-6 py-4 space-y-2.5 text-sm text-zinc-300">
+      <a href="#tentang" class="block py-1 hover:text-white mobile-nav" data-i18n="nav_about">Tentang</a>
+      <a href="#pendidikan" class="block py-1 hover:text-white mobile-nav" data-i18n="nav_edu">Pendidikan</a>
+      <a href="#keahlian" class="block py-1 hover:text-white mobile-nav" data-i18n="nav_skills">Keahlian</a>
+      <a href="#portofolio" class="block py-1 hover:text-white mobile-nav" data-i18n="nav_portfolio">Portofolio</a>
+      <a href="#pencapaian" class="block py-1 hover:text-white mobile-nav" data-i18n="nav_achievements">Pencapaian</a>
+      <a href="#kontak" class="block py-1 hover:text-white mobile-nav" data-i18n="nav_contact">Kontak</a>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main id="top" class="relative z-10 bg-grid-pattern">
+  <main id="top">
 
     <!-- HERO SECTION -->
-    <section class="relative pt-32 pb-20 md:pt-44 md:pb-28 border-b border-white/[0.07]">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
-          <!-- Left Editorial Typography -->
-          <div class="lg:col-span-8 space-y-7 reveal">
-            <!-- Status Pill -->
-            <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-white/15 bg-white/[0.03] text-xs text-zinc-300">
-              <span class="relative flex h-2 w-2">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-              </span>
-              <span data-i18n="hero_status">Siswa Magang (PKL) — SMKN Tembarak • Terbuka untuk Peluang Kerja & Magang</span>
+    <section class="pt-20 pb-20 md:pt-28 md:pb-24 border-b border-white/[0.08]">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+
+          <div class="md:col-span-8 space-y-6 reveal">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 bg-white/[0.03] text-xs text-zinc-300">
+              <span class="w-2 h-2 rounded-full bg-white"></span>
+              <span data-i18n="hero_role">Magang • SMKN Tembarak (RPL)</span>
             </div>
 
-            <!-- Main Headline -->
-            <div class="space-y-3">
-              <p class="font-mono text-xs uppercase tracking-[0.25em] text-zinc-500">
-                HASAN PRATAMA // PORTFOLIO 2026
+            <div class="space-y-2">
+              <p class="text-xs uppercase tracking-[0.2em] text-zinc-500" data-i18n="hero_kicker">
+                PROFIL PRIBADI &amp; PORTOFOLIO
               </p>
-              <h1 class="font-display text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-[1.05]">
-                Hasan Pratama
-                <span class="block text-zinc-500 font-medium text-3xl sm:text-4xl md:text-5xl mt-2">
-                  — <span data-i18n="hero_nick_prefix">Dipanggil</span> <span class="text-white">Tama</span>
-                </span>
+              <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-[1.1]">
+                Fardan Irfi Mubarok
               </h1>
-            </div>
-
-            <!-- Dynamic Typewriter Role & Tagline -->
-            <div class="space-y-3 max-w-2xl">
-              <div class="font-display text-lg sm:text-xl text-white font-medium flex items-center gap-2">
-                <span class="text-zinc-500 font-mono text-sm">&gt;</span>
-                <span id="typewriter-text">Visual Designer & Siswa RPL</span><span class="typing-cursor"></span>
-              </div>
-              <p class="text-base sm:text-lg text-zinc-400 leading-relaxed font-light" data-i18n="hero_tagline">
-                Siswa kelas 12 jurusan Rekayasa Perangkat Lunak (RPL) di SMKN Tembarak yang berfokus pada desain visual minimalis dan pengembangan antarmuka interaktif berbasis JavaScript.
+              <p class="text-lg sm:text-xl text-zinc-400 font-normal">
+                <span data-i18n="hero_nickname_label">Nama panggilan:</span> <span class="text-white font-medium">Fardan</span>
               </p>
             </div>
 
-            <!-- CTA Buttons (No PDF Download as requested) -->
-            <div class="flex flex-wrap items-center gap-4 pt-2">
-              <a href="#kontak" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition-all">
-                <span data-i18n="hero_cta_primary">Hubungi Saya</span>
+            <p class="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-2xl" data-i18n="hero_summary">
+              Siswa SMKN Tembarak jurusan Rekayasa Perangkat Lunak (RPL) yang memiliki ketertarikan di bidang teknologi, pemrograman, dan desain, serta terus belajar dan menambah pengalaman untuk menghadapi dunia kerja.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3.5 pt-1">
+              <a href="#kontak" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-black text-xs sm:text-sm font-semibold hover:bg-zinc-200 transition-colors">
+                <span data-i18n="cta_contact">Hubungi Fardan</span>
                 <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
               </a>
-              <a href="#karya" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-white/20 text-white font-medium text-sm hover:bg-white/[0.06] transition-all">
-                <span data-i18n="hero_cta_secondary">Lihat Eksplorasi & Karya</span>
+              <a href="#portofolio" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/20 text-white text-xs sm:text-sm font-medium hover:bg-white/[0.06] transition-colors">
+                <span data-i18n="cta_portfolio">Lihat Portofolio</span>
               </a>
             </div>
           </div>
 
-          <!-- Right Profile Portrait Frame -->
-          <div class="lg:col-span-4 reveal" style="transition-delay: 140ms;">
-            <div class="editorial-card rounded-2xl p-4 sm:p-5">
-              <div class="relative aspect-[4/5] rounded-xl overflow-hidden bg-zinc-900 border border-white/10 group">
-                <!-- Clean Monochrome Portrait Placeholder ready for Tama's photo -->
-                <img 
-                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" 
-                  alt="Hasan Pratama (Tama)" 
-                  class="w-full h-full object-cover grayscale contrast-125 brightness-90 group-hover:scale-105 transition-transform duration-700"
+          <!-- Profile Photo Slot (Sudah punya) -->
+          <div class="md:col-span-4 reveal" style="transition-delay: 100ms;">
+            <div class="minimal-card rounded-2xl p-4">
+              <div class="aspect-[4/5] rounded-xl overflow-hidden bg-zinc-900 border border-white/10">
+                <img
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80"
+                  alt="Foto Profil Fardan Irfi Mubarok"
+                  class="w-full h-full object-cover grayscale contrast-115"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
-                
-                <!-- Bottom Caption inside Portrait -->
-                <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between">
-                  <div>
-                    <p class="text-[11px] uppercase tracking-widest text-zinc-400 font-mono">Temanggung, ID</p>
-                    <p class="font-display font-semibold text-white text-base">Tama • RPL '26</p>
-                  </div>
-                  <span class="px-2.5 py-1 rounded-md bg-white/10 backdrop-blur-md border border-white/15 text-[10px] font-medium text-zinc-200" data-i18n="photo_badge">
-                    Foto Profil
-                  </span>
-                </div>
               </div>
-
-              <!-- Quick Fact Strip -->
-              <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
-                <span data-i18n="card_role_label">Status Saat Ini</span>
-                <span class="text-white font-medium" data-i18n="card_role_value">Peserta Magang (PKL)</span>
+              <div class="mt-3.5 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+                <span class="text-zinc-400" data-i18n="photo_status_label">Foto Profil</span>
+                <span class="text-white font-medium" data-i18n="photo_status_val">Siap Dipasang</span>
               </div>
             </div>
           </div>
@@ -317,180 +172,95 @@
         </div>
       </div>
     </section>
-
-    <!-- SUBTLE MARQUEE TICKER -->
-    <div class="border-b border-white/[0.07] bg-[#0c0c0c] py-3.5 overflow-hidden select-none">
-      <div class="animate-marquee flex items-center gap-10 text-xs font-mono uppercase tracking-[0.2em] text-zinc-500">
-        <span>HASAN PRATAMA (TAMA)</span>
-        <span class="text-zinc-700">✦</span>
-        <span>REKAYASA PERANGKAT LUNAK</span>
-        <span class="text-zinc-700">✦</span>
-        <span>DESAIN VISUAL & UI</span>
-        <span class="text-zinc-700">✦</span>
-        <span>JAVASCRIPT INTERAKTIF</span>
-        <span class="text-zinc-700">✦</span>
-        <span>SMKN TEMBARAK</span>
-        <span class="text-zinc-700">✦</span>
-        <span>DISIPLIN & KREATIF</span>
-        <span class="text-zinc-700">✦</span>
-        <!-- Duplicate for seamless loop -->
-        <span>HASAN PRATAMA (TAMA)</span>
-        <span class="text-zinc-700">✦</span>
-        <span>REKAYASA PERANGKAT LUNAK</span>
-        <span class="text-zinc-700">✦</span>
-        <span>DESAIN VISUAL & UI</span>
-        <span class="text-zinc-700">✦</span>
-        <span>JAVASCRIPT INTERAKTIF</span>
-        <span class="text-zinc-700">✦</span>
-        <span>SMKN TEMBARAK</span>
-        <span class="text-zinc-700">✦</span>
-        <span>DISIPLIN & KREATIF</span>
-        <span class="text-zinc-700">✦</span>
-      </div>
-    </div>
 
     <!-- ABOUT ME SECTION -->
-    <section id="tentang" class="py-20 md:py-28 border-b border-white/[0.07]">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          
-          <!-- Section Title -->
-          <div class="lg:col-span-4 reveal">
-            <p class="text-xs font-mono uppercase tracking-[0.2em] text-zinc-500 mb-2">01 / <span data-i18n="sec_about_tag">PROFIL</span></p>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="sec_about_title">
-              Tentang Saya
-            </h2>
+    <section id="tentang" class="py-20 border-b border-white/[0.08]">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+          <div class="md:col-span-4 reveal">
+            <p class="text-xs uppercase tracking-[0.2em] text-zinc-500 mb-1.5">01</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n="about_title">Tentang Saya</h2>
           </div>
 
-          <!-- Bio Copy & Highlights -->
-          <div class="lg:col-span-8 space-y-8 reveal" style="transition-delay: 100ms;">
-            <p class="text-xl sm:text-2xl text-zinc-200 leading-relaxed font-light" data-i18n="bio_paragraph_1">
-              Saya adalah siswa kelas 12 jurusan Rekayasa Perangkat Lunak (RPL) di SMKN Tembarak. Saya memiliki minat yang besar dalam bidang desain dan ingin terus memperdalam kemampuan saya.
+          <div class="md:col-span-8 space-y-5 reveal" style="transition-delay: 80ms;">
+            <p class="text-base sm:text-lg text-zinc-200 leading-relaxed font-normal" data-i18n="about_p1">
+              Saya adalah siswa SMKN Tembarak jurusan Rekayasa Perangkat Lunak (RPL) yang memiliki ketertarikan di bidang teknologi dan pemrograman. Saya senang belajar hal-hal baru, mengembangkan kemampuan, serta menambah pengalaman untuk mempersiapkan diri menghadapi dunia kerja.
             </p>
-            <p class="text-base text-zinc-400 leading-relaxed" data-i18n="bio_paragraph_2">
-              Saya senang belajar hal baru dan mengembangkan kreativitas melalui desain, sekaligus memadukannya dengan logika pemrograman web menggunakan JavaScript. Saat ini saya fokus menyelesaikan program magang (PKL) dan menyiapkan diri untuk berkarier secara profesional di industri kreatif maupun teknologi.
+            <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="about_p2">
+              Saat ini saya menjalani peran magang dengan fokus pada pembelajaran berkelanjutan, ketelitian dalam desain, dan kesiapan beradaptasi di lingkungan profesional.
             </p>
 
-            <!-- Editorial Quote / Principle -->
-            <blockquote class="border-l-2 border-white/40 pl-5 py-1 text-sm sm:text-base italic text-zinc-300" data-i18n="bio_quote">
-              “Desain yang baik bukan sekadar terlihat rapi, tetapi mampu menyampaikan pesan secara jujur, jelas, dan mudah dipahami.”
-            </blockquote>
-
-            <!-- 3 Key Pillars -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-              <div class="editorial-card rounded-xl p-5">
-                <p class="text-xs font-mono text-zinc-500 mb-1" data-i18n="pillar_1_label">FOKUS UTAMA</p>
-                <p class="font-display font-semibold text-white text-base" data-i18n="pillar_1_val">Desain & Web Frontend</p>
+              <div class="minimal-card rounded-xl p-4">
+                <p class="text-[11px] uppercase tracking-wider text-zinc-500" data-i18n="meta_focus_lbl">Minat Utama</p>
+                <p class="text-sm font-semibold text-white mt-1" data-i18n="meta_focus_val">Teknologi &amp; Desain</p>
               </div>
-              <div class="editorial-card rounded-xl p-5">
-                <p class="text-xs font-mono text-zinc-500 mb-1" data-i18n="pillar_2_label">KARAKTER KERJA</p>
-                <p class="font-display font-semibold text-white text-base" data-i18n="pillar_2_val">Disiplin & Adaptif</p>
+              <div class="minimal-card rounded-xl p-4">
+                <p class="text-[11px] uppercase tracking-wider text-zinc-500" data-i18n="meta_exp_lbl">Pengalaman</p>
+                <p class="text-sm font-semibold text-white mt-1" data-i18n="meta_exp_val">Tahap Awal / Magang</p>
               </div>
-              <div class="editorial-card rounded-xl p-5">
-                <p class="text-xs font-mono text-zinc-500 mb-1" data-i18n="pillar_3_label">TARGET KARIER</p>
-                <p class="font-display font-semibold text-white text-base" data-i18n="pillar_3_val">Magang & Junior Role</p>
+              <div class="minimal-card rounded-xl p-4">
+                <p class="text-[11px] uppercase tracking-wider text-zinc-500" data-i18n="meta_target_lbl">Target Selesai</p>
+                <p class="text-sm font-semibold text-white mt-1" data-i18n="meta_target_val">Akhir PKL</p>
               </div>
             </div>
           </div>
-
         </div>
       </div>
     </section>
 
-    <!-- EDUCATION & ORGANIZATION SECTION -->
-    <section id="pendidikan" class="py-20 md:py-28 border-b border-white/[0.07]">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+    <!-- EDUCATION & EXPERIENCE SECTION -->
+    <section id="pendidikan" class="py-20 border-b border-white/[0.08]">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
 
-          <!-- Education Column -->
-          <div class="lg:col-span-6 space-y-8 reveal">
+          <!-- Riwayat Pendidikan -->
+          <div class="md:col-span-6 space-y-6 reveal">
             <div>
-              <p class="text-xs font-mono uppercase tracking-[0.2em] text-zinc-500 mb-2">02 / <span data-i18n="sec_edu_tag">AKADEMIK</span></p>
-              <h2 class="font-display text-3xl font-bold text-white tracking-tight" data-i18n="sec_edu_title">
-                Riwayat Pendidikan
-              </h2>
+              <p class="text-xs uppercase tracking-[0.2em] text-zinc-500 mb-1.5">02</p>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n="edu_title">Riwayat Pendidikan</h2>
             </div>
 
-            <div class="relative pl-6 border-l border-white/15 space-y-8">
-              <!-- Item 1 -->
-              <div class="relative group">
-                <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-white ring-4 ring-[#0a0a0a]"></span>
-                <span class="text-xs font-mono text-zinc-400">2024 — <span data-i18n="edu_now">Sekarang</span></span>
-                <h3 class="font-display text-lg font-semibold text-white mt-1">SMKN Tembarak</h3>
-                <p class="text-sm text-zinc-400 mt-0.5" data-i18n="edu_smk_major">Jurusan Rekayasa Perangkat Lunak (RPL) — Kelas 12</p>
+            <div class="border-l border-white/15 pl-6 space-y-7">
+              <div class="relative">
+                <span class="w-2.5 h-2.5 rounded-full bg-white absolute -left-[29.5px] top-1.5"></span>
+                <p class="text-xs text-zinc-400">2024 — <span data-i18n="edu_present">sekarang</span></p>
+                <h3 class="text-base font-semibold text-white mt-0.5">SMKN Tembarak</h3>
+                <p class="text-sm text-zinc-400" data-i18n="edu_smk">Jurusan Rekayasa Perangkat Lunak (RPL)</p>
               </div>
 
-              <!-- Item 2 -->
-              <div class="relative group">
-                <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-zinc-600 ring-4 ring-[#0a0a0a] group-hover:bg-white transition-colors"></span>
-                <span class="text-xs font-mono text-zinc-500">2021 — 2024</span>
-                <h3 class="font-display text-lg font-semibold text-zinc-200 mt-1">SMP N 6 Temanggung</h3>
-                <p class="text-sm text-zinc-500 mt-0.5" data-i18n="edu_smp_desc">Pendidikan Menengah Pertama</p>
+              <div class="relative">
+                <span class="w-2.5 h-2.5 rounded-full bg-zinc-600 absolute -left-[29.5px] top-1.5"></span>
+                <p class="text-xs text-zinc-500">2021 — 2024</p>
+                <h3 class="text-base font-semibold text-zinc-200 mt-0.5">MTs Menggoro</h3>
+                <p class="text-sm text-zinc-500" data-i18n="edu_mts">Pendidikan Menengah Pertama</p>
               </div>
 
-              <!-- Item 3 -->
-              <div class="relative group">
-                <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-zinc-700 ring-4 ring-[#0a0a0a] group-hover:bg-white transition-colors"></span>
-                <span class="text-xs font-mono text-zinc-500">2015 — 2021</span>
-                <h3 class="font-display text-lg font-semibold text-zinc-200 mt-1">MI Hidayatullah</h3>
-                <p class="text-sm text-zinc-500 mt-0.5" data-i18n="edu_mi_desc">Pendidikan Dasar</p>
+              <div class="relative">
+                <span class="w-2.5 h-2.5 rounded-full bg-zinc-700 absolute -left-[29.5px] top-1.5"></span>
+                <p class="text-xs text-zinc-500">2015 — 2021</p>
+                <h3 class="text-base font-semibold text-zinc-200 mt-0.5">SD Negeri 2 Menggoro</h3>
+                <p class="text-sm text-zinc-500" data-i18n="edu_sd">Pendidikan Dasar</p>
               </div>
             </div>
           </div>
 
-          <!-- Experience & Organization Column -->
-          <div class="lg:col-span-6 space-y-8 reveal" style="transition-delay: 120ms;">
+          <!-- Pengalaman Kerja / Magang / Organisasi -->
+          <div class="md:col-span-6 space-y-6 reveal" style="transition-delay: 80ms;">
             <div>
-              <p class="text-xs font-mono uppercase tracking-[0.2em] text-zinc-500 mb-2">03 / <span data-i18n="sec_org_tag">PENGALAMAN</span></p>
-              <h2 class="font-display text-3xl font-bold text-white tracking-tight" data-i18n="sec_org_title">
-                Magang & Organisasi
-              </h2>
+              <p class="text-xs uppercase tracking-[0.2em] text-zinc-500 mb-1.5">03</p>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n="exp_title">Pengalaman &amp; Organisasi</h2>
             </div>
 
-            <div class="space-y-4">
-              <!-- Internship Card -->
-              <div class="editorial-card rounded-xl p-6">
-                <div class="flex items-start justify-between gap-4">
-                  <div>
-                    <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-mono bg-white text-black font-semibold mb-2" data-i18n="org_intern_badge">
-                      SEDANG BERJALAN
-                    </span>
-                    <h3 class="font-display text-lg font-semibold text-white" data-i18n="org_intern_title">Praktik Kerja Lapangan (Magang)</h3>
-                    <p class="text-sm text-zinc-400 mt-1" data-i18n="org_intern_desc">
-                      Mengasah kemampuan teknis dan profesionalisme kerja di lingkungan industri sebelum kelulusan SMK.
-                    </p>
-                  </div>
-                  <i data-lucide="briefcase" class="w-5 h-5 text-zinc-500 shrink-0"></i>
-                </div>
+            <div class="minimal-card rounded-2xl p-6 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs uppercase tracking-wider text-zinc-400 font-medium" data-i18n="exp_badge">Catatan Saat Ini</span>
+                <i data-lucide="info" class="w-4 h-4 text-zinc-500"></i>
               </div>
-
-              <!-- Pleton Inti Card -->
-              <div class="editorial-card rounded-xl p-6">
-                <div class="flex items-start justify-between gap-4">
-                  <div>
-                    <span class="text-xs font-mono text-zinc-500" data-i18n="org_extra_label">EKSTRAKURIKULER SEKOLAH</span>
-                    <h3 class="font-display text-lg font-semibold text-white mt-0.5">Pleton Inti (Tonti)</h3>
-                    <p class="text-sm text-zinc-400 mt-1" data-i18n="org_tonti_desc">
-                      Melatih kedisiplinan tinggi, ketahanan mental, kerja sama tim yang solid, serta kepemimpinan baris-berbaris.
-                    </p>
-                  </div>
-                  <i data-lucide="shield" class="w-5 h-5 text-zinc-500 shrink-0"></i>
-                </div>
-              </div>
-
-              <!-- Pramuka Card -->
-              <div class="editorial-card rounded-xl p-6">
-                <div class="flex items-start justify-between gap-4">
-                  <div>
-                    <span class="text-xs font-mono text-zinc-500" data-i18n="org_extra_label">EKSTRAKURIKULER SEKOLAH</span>
-                    <h3 class="font-display text-lg font-semibold text-white mt-0.5">Pramuka</h3>
-                    <p class="text-sm text-zinc-400 mt-1" data-i18n="org_pramuka_desc">
-                      Mengembangkan kemandirian, tanggung jawab sosial, pemecahan masalah di lapangan, dan kolaborasi kelompok.
-                    </p>
-                  </div>
-                  <i data-lucide="compass" class="w-5 h-5 text-zinc-500 shrink-0"></i>
-                </div>
-              </div>
+              <h3 class="text-lg font-semibold text-white" data-i18n="exp_heading">Fokus Pembelajaran &amp; Tahap Magang</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="exp_desc">
+                Belum mengikuti organisasi serta belum memiliki riwayat pengalaman kerja atau magang sebelumnya. Saat ini berada pada tahap magang dan terus mengumpulkan pengalaman praktis selama masa PKL.
+              </p>
             </div>
           </div>
 
@@ -499,252 +269,102 @@
     </section>
 
     <!-- SKILLS SECTION -->
-    <section id="keahlian" class="py-20 md:py-28 border-b border-white/[0.07]">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
-          <div>
-            <p class="text-xs font-mono uppercase tracking-[0.2em] text-zinc-500 mb-2">04 / <span data-i18n="sec_skill_tag">KOMPETENSI</span></p>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="sec_skill_title">
-              Keahlian Utama
-            </h2>
-          </div>
-          <p class="text-sm text-zinc-400 max-w-md" data-i18n="sec_skill_subtitle">
-            Kombinasi kepekaan visual dan pemahaman logika pemrograman untuk membangun tampilan web yang rapi dan fungsional.
-          </p>
+    <section id="keahlian" class="py-20 border-b border-white/[0.08]">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="mb-10 reveal">
+          <p class="text-xs uppercase tracking-[0.2em] text-zinc-500 mb-1.5">04</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n="skill_title">Keahlian</h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Skill 1: Desain -->
-          <div class="editorial-card rounded-2xl p-7 sm:p-8 reveal">
-            <div class="flex items-center justify-between mb-6">
-              <div class="w-11 h-11 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-white">
-                <i data-lucide="pen-tool" class="w-5 h-5"></i>
-              </div>
-              <span class="px-3 py-1 rounded-full border border-white/15 text-xs font-mono text-zinc-200" data-i18n="skill_design_level">
-                Tingkat: Menengah
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal" style="transition-delay: 80ms;">
+          <div class="minimal-card rounded-2xl p-7">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 text-white">
+                <i data-lucide="pen-tool" class="w-4 h-4"></i>
+              </span>
+              <span class="px-3 py-1 rounded-full border border-white/15 text-xs text-zinc-200 font-medium" data-i18n="skill_design_badge">
+                Desain: Menengah
               </span>
             </div>
-
-            <h3 class="font-display text-2xl font-bold text-white mb-2" data-i18n="skill_design_name">Desain Visual & UI</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed mb-6" data-i18n="skill_design_desc">
-              Mampu merancang tata letak yang bersih, pemilihan tipografi yang proporsional, komposisi warna monokrom/minimalis, serta aset visual kreatif.
+            <h3 class="text-lg font-semibold text-white mb-2" data-i18n="skill_design_title">Desain</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="skill_design_desc">
+              Memiliki kemampuan desain pada tingkat menengah dengan pendekatan tata letak yang rapi, sederhana, dan berfokus pada keterbacaan.
             </p>
-
-            <!-- Progress Indicator -->
-            <div class="space-y-2">
-              <div class="flex justify-between text-xs font-mono text-zinc-400">
-                <span data-i18n="skill_proficiency">Penguasaan</span>
-                <span>75%</span>
-              </div>
-              <div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-                <div class="h-full bg-white rounded-full" style="width: 75%"></div>
-              </div>
-            </div>
           </div>
 
-          <!-- Skill 2: JavaScript -->
-          <div class="editorial-card rounded-2xl p-7 sm:p-8 reveal" style="transition-delay: 120ms;">
-            <div class="flex items-center justify-between mb-6">
-              <div class="w-11 h-11 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-white font-display font-bold text-sm">
-                JS
-              </div>
-              <span class="px-3 py-1 rounded-full border border-white/15 text-xs font-mono text-zinc-200" data-i18n="skill_js_level">
-                Pengembangan Web
+          <div class="minimal-card rounded-2xl p-7">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 text-white">
+                <i data-lucide="code-2" class="w-4 h-4"></i>
+              </span>
+              <span class="px-3 py-1 rounded-full border border-white/15 text-xs text-zinc-300" data-i18n="skill_tech_badge">
+                RPL &amp; Eksplorasi
               </span>
             </div>
-
-            <h3 class="font-display text-2xl font-bold text-white mb-2">JavaScript</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed mb-6" data-i18n="skill_js_desc">
-              Mengimplementasikan interaktivitas halaman web, manipulasi DOM, validasi formulir, serta logika frontend modern yang responsif.
+            <h3 class="text-lg font-semibold text-white mb-2" data-i18n="skill_tech_title">Teknologi &amp; Pemrograman</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="skill_tech_desc">
+              Sedang mendalami dasar pemrograman dan pengembangan web di jurusan RPL SMKN Tembarak untuk mendukung karya portofolio ke depan.
             </p>
-
-            <!-- Progress Indicator -->
-            <div class="space-y-2">
-              <div class="flex justify-between text-xs font-mono text-zinc-400">
-                <span data-i18n="skill_proficiency">Penguasaan</span>
-                <span>65%</span>
-              </div>
-              <div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-                <div class="h-full bg-white rounded-full" style="width: 65%"></div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PORTFOLIO / WORK SECTION (Curated Coming Soon + Interactive Playground) -->
-    <section id="karya" class="py-20 md:py-28 border-b border-white/[0.07]">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+    <!-- PORTFOLIO SECTION (Belum Ada -> Siap Diisi Akhir PKL) -->
+    <section id="portofolio" class="py-20 border-b border-white/[0.08]">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
           <div>
-            <p class="text-xs font-mono uppercase tracking-[0.2em] text-zinc-500 mb-2">05 / <span data-i18n="sec_work_tag">PORTOFOLIO</span></p>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="sec_work_title">
-              Karya & Eksplorasi
-            </h2>
+            <p class="text-xs uppercase tracking-[0.2em] text-zinc-500 mb-1.5">05</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n="port_title">Portofolio &amp; Karya</h2>
           </div>
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/10 bg-zinc-900 text-xs text-zinc-300">
-            <i data-lucide="clock" class="w-3.5 h-3.5 text-zinc-400"></i>
-            <span data-i18n="work_timeline_badge">Target Rilis Karya: Akhir Masa PKL</span>
-          </div>
+          <span class="text-xs text-zinc-400 border border-white/10 bg-zinc-900 px-3.5 py-1.5 rounded-full w-fit" data-i18n="port_status_badge">
+            Portofolio: Belum Ada • Target Akhir PKL
+          </span>
         </div>
 
-        <!-- Interactive Design & JS Mini-Lab Banner -->
-        <div class="editorial-card rounded-2xl p-6 sm:p-8 mb-8 reveal">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-6 space-y-3">
-              <div class="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-zinc-400">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-white"></i>
-                <span data-i18n="lab_badge">MINI LAB INTERAKTIF — DESAIN & JS</span>
-              </div>
-              <h3 class="font-display text-xl sm:text-2xl font-bold text-white" data-i18n="lab_title">
-                Uji Coba Eksplorasi Antarmuka
-              </h3>
-              <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="lab_desc">
-                Sambil menunggu proyek utama PKL dipublikasikan, coba ubah parameter desain komponen di samping secara langsung menggunakan kontrol JavaScript di bawah ini.
-              </p>
-
-              <!-- Interactive Controls -->
-              <div class="pt-3 flex flex-wrap gap-3">
-                <button onclick="setLabStyle('minimal')" id="lab-btn-minimal" class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white text-black transition-all">
-                  Minimalist Grid
-                </button>
-                <button onclick="setLabStyle('editorial')" id="lab-btn-editorial" class="px-3.5 py-1.5 rounded-lg text-xs font-medium border border-white/15 text-zinc-300 hover:text-white transition-all">
-                  Editorial Serif
-                </button>
-                <button onclick="setLabStyle('brutalist')" id="lab-btn-brutalist" class="px-3.5 py-1.5 rounded-lg text-xs font-medium border border-white/15 text-zinc-300 hover:text-white transition-all">
-                  Mono Contrast
-                </button>
-              </div>
-            </div>
-
-            <!-- Live Preview Canvas -->
-            <div class="lg:col-span-6">
-              <div id="lab-preview-box" class="rounded-xl border border-white/15 bg-[#0a0a0a] p-6 transition-all duration-300">
-                <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 mb-4">
-                  <span id="lab-mode-label">MODE: MINIMALIST GRID</span>
-                  <span>60 FPS • JS DOM</span>
-                </div>
-                <div id="lab-card-inner" class="p-5 rounded-lg border border-white/10 bg-zinc-900/70 transition-all duration-300">
-                  <p id="lab-card-kicker" class="text-[10px] font-mono uppercase tracking-widest text-zinc-400">PROTOTYPE CARD</p>
-                  <h4 id="lab-card-heading" class="font-display text-lg font-bold text-white mt-1">Keseimbangan Visual & Kode</h4>
-                  <p id="lab-card-body" class="text-xs text-zinc-400 mt-2 leading-relaxed">
-                    Setiap elemen dirancang dengan hierarki yang tegas agar mudah dipindai oleh pengguna maupun recruiter.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3 Curated Upcoming Slots -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <!-- Project Slot 01 -->
-          <div class="editorial-card rounded-2xl p-6 flex flex-col justify-between reveal">
-            <div>
-              <div class="aspect-video rounded-xl bg-zinc-900/90 border border-dashed border-white/15 flex flex-col items-center justify-center p-6 text-center mb-6">
-                <span class="font-display text-2xl font-bold text-zinc-600 mb-1">01</span>
-                <span class="text-[11px] font-mono uppercase tracking-widest text-zinc-500" data-i18n="work_status_soon">Dalam Proses</span>
-              </div>
-              <h3 class="font-display text-lg font-semibold text-white mb-2" data-i18n="work_1_title">Eksplorasi Desain Antarmuka</h3>
-              <p class="text-sm text-zinc-400 leading-relaxed mb-6" data-i18n="work_1_desc">
-                Konsep tata letak antarmuka pengguna modern dengan pendekatan minimalis hitam-putih. Akan dipublikasikan setelah finalisasi.
+        <div class="minimal-card rounded-2xl p-7 sm:p-8 reveal" style="transition-delay: 80ms;">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="space-y-2.5 max-w-2xl">
+              <p class="text-xs uppercase tracking-widest text-zinc-500" data-i18n="port_kicker">ARSIP KARYA MENDATANG</p>
+              <h3 class="text-xl font-semibold text-white" data-i18n="port_heading">Karya sedang disiapkan selama masa magang / PKL</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="port_desc">
+                Saat ini karya yang dipajang belum tersedia. Proyek desain dan pengembangan web hasil pembelajaran serta kegiatan magang akan ditambahkan secara bertahap hingga target selesai pada akhir PKL.
               </p>
             </div>
-            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
-              <span class="text-xs font-mono text-zinc-500">UI / Visual Design</span>
-              <button onclick="openProjectModal(1)" class="text-xs font-medium text-white hover:underline inline-flex items-center gap-1">
-                <span data-i18n="work_detail_btn">Detail Konsep</span>
-                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-              </button>
-            </div>
-          </div>
-
-          <!-- Project Slot 02 -->
-          <div class="editorial-card rounded-2xl p-6 flex flex-col justify-between reveal" style="transition-delay: 100ms;">
-            <div>
-              <div class="aspect-video rounded-xl bg-zinc-900/90 border border-dashed border-white/15 flex flex-col items-center justify-center p-6 text-center mb-6">
-                <span class="font-display text-2xl font-bold text-zinc-600 mb-1">02</span>
-                <span class="text-[11px] font-mono uppercase tracking-widest text-zinc-500" data-i18n="work_status_soon">Dalam Proses</span>
-              </div>
-              <h3 class="font-display text-lg font-semibold text-white mb-2" data-i18n="work_2_title">Aplikasi Web Interaktif JS</h3>
-              <p class="text-sm text-zinc-400 leading-relaxed mb-6" data-i18n="work_2_desc">
-                Proyek pengembangan aplikasi berbasis JavaScript yang dikerjakan sebagai bagian dari pembelajaran RPL & PKL.
-              </p>
-            </div>
-            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
-              <span class="text-xs font-mono text-zinc-500">JavaScript • HTML/CSS</span>
-              <button onclick="openProjectModal(2)" class="text-xs font-medium text-white hover:underline inline-flex items-center gap-1">
-                <span data-i18n="work_detail_btn">Detail Konsep</span>
-                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-              </button>
-            </div>
-          </div>
-
-          <!-- Project Slot 03 -->
-          <div class="editorial-card rounded-2xl p-6 flex flex-col justify-between reveal" style="transition-delay: 200ms;">
-            <div>
-              <div class="aspect-video rounded-xl bg-zinc-900/90 border border-dashed border-white/15 flex flex-col items-center justify-center p-6 text-center mb-6">
-                <span class="font-display text-2xl font-bold text-zinc-600 mb-1">03</span>
-                <span class="text-[11px] font-mono uppercase tracking-widest text-zinc-500" data-i18n="work_status_soon">Dalam Proses</span>
-              </div>
-              <h3 class="font-display text-lg font-semibold text-white mb-2" data-i18n="work_3_title">Proyek Akhir PKL 2026</h3>
-              <p class="text-sm text-zinc-400 leading-relaxed mb-6" data-i18n="work_3_desc">
-                Dokumentasi karya utama hasil Praktik Kerja Lapangan di SMKN Tembarak yang siap dipresentasikan kepada recruiter.
-              </p>
-            </div>
-            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
-              <span class="text-xs font-mono text-zinc-500">Full Case Study</span>
-              <button onclick="openProjectModal(3)" class="text-xs font-medium text-white hover:underline inline-flex items-center gap-1">
-                <span data-i18n="work_detail_btn">Detail Konsep</span>
-                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-              </button>
-            </div>
+            <a href="#kontak" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 text-xs font-medium text-white hover:bg-white hover:text-black transition-colors shrink-0 w-fit">
+              <span data-i18n="port_cta">Tanyakan Info Terbaru</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ACHIEVEMENTS & CERTIFICATIONS SECTION -->
-    <section id="pencapaian" class="py-20 md:py-28 border-b border-white/[0.07]">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div class="lg:col-span-4 reveal">
-            <p class="text-xs font-mono uppercase tracking-[0.2em] text-zinc-500 mb-2">06 / <span data-i18n="sec_ach_tag">REKAM JEJAK</span></p>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="sec_ach_title">
-              Pencapaian & Sertifikasi
-            </h2>
-            <p class="text-sm text-zinc-400 mt-3 leading-relaxed" data-i18n="sec_ach_desc">
-              Catatan partisipasi aktif, pembinaan karakter, serta pencapaian kompetensi selama menempuh pendidikan di SMKN Tembarak.
-            </p>
+    <section id="pencapaian" class="py-20 border-b border-white/[0.08]">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+          <div class="md:col-span-4 reveal">
+            <p class="text-xs uppercase tracking-[0.2em] text-zinc-500 mb-1.5">06</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n="ach_title">Pencapaian &amp; Sertifikasi</h2>
           </div>
 
-          <div class="lg:col-span-8 divide-y divide-white/10 border-t border-b border-white/10 reveal" style="transition-delay: 100ms;">
-            <!-- Row 1 -->
-            <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="md:col-span-8 space-y-4 reveal" style="transition-delay: 80ms;">
+            <div class="minimal-card rounded-xl p-5 flex items-start justify-between gap-4">
               <div>
-                <h3 class="font-display font-semibold text-white text-base" data-i18n="ach_1_title">Anggota Aktif Pleton Inti (Tonti)</h3>
-                <p class="text-xs text-zinc-400 mt-0.5" data-i18n="ach_1_sub">SMKN Tembarak — Kedisiplinan & Kepemimpinan</p>
+                <h3 class="text-sm font-semibold text-white" data-i18n="ach_1_title">Pelajar Jurusan Rekayasa Perangkat Lunak (RPL)</h3>
+                <p class="text-xs text-zinc-400 mt-1" data-i18n="ach_1_sub">SMKN Tembarak (2024 — sekarang)</p>
               </div>
-              <span class="text-xs font-mono text-zinc-400 px-3 py-1 rounded-full border border-white/10 w-fit">2024 — 2026</span>
+              <span class="text-xs text-zinc-400 shrink-0">RPL</span>
             </div>
 
-            <!-- Row 2 -->
-            <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="minimal-card rounded-xl p-5 flex items-start justify-between gap-4">
               <div>
-                <h3 class="font-display font-semibold text-white text-base" data-i18n="ach_2_title">Anggota Aktif Ekstrakurikuler Pramuka</h3>
-                <p class="text-xs text-zinc-400 mt-0.5" data-i18n="ach_2_sub">SMKN Tembarak — Kerja Sama Tim & Kemandirian</p>
+                <h3 class="text-sm font-semibold text-white" data-i18n="ach_2_title">Tahap Pelaksanaan Magang / PKL</h3>
+                <p class="text-xs text-zinc-400 mt-1" data-i18n="ach_2_sub">Pengumpulan sertifikasi &amp; dokumentasi hasil kerja dijadwalkan hingga akhir PKL</p>
               </div>
-              <span class="text-xs font-mono text-zinc-400 px-3 py-1 rounded-full border border-white/10 w-fit">2024 — 2026</span>
-            </div>
-
-            <!-- Row 3 -->
-            <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <h3 class="font-display font-semibold text-white text-base" data-i18n="ach_3_title">Peserta Program Praktik Kerja Lapangan (PKL)</h3>
-                <p class="text-xs text-zinc-400 mt-0.5" data-i18n="ach_3_sub">Kompetensi Keahlian Rekayasa Perangkat Lunak (RPL)</p>
-              </div>
-              <span class="text-xs font-mono text-white bg-white/10 px-3 py-1 rounded-full w-fit">2026</span>
+              <span class="text-xs text-zinc-400 shrink-0" data-i18n="ach_2_tag">Proses</span>
             </div>
           </div>
         </div>
@@ -752,124 +372,81 @@
     </section>
 
     <!-- CONTACT SECTION -->
-    <section id="kontak" class="py-20 md:py-28">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+    <section id="kontak" class="py-20">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
 
-          <!-- Direct Contact Info -->
-          <div class="lg:col-span-5 space-y-6 reveal">
+          <!-- Contact Links -->
+          <div class="md:col-span-5 space-y-5 reveal">
             <div>
-              <p class="text-xs font-mono uppercase tracking-[0.2em] text-zinc-500 mb-2">07 / <span data-i18n="sec_contact_tag">KOLABORASI</span></p>
-              <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="sec_contact_title">
-                Mari Terhubung
-              </h2>
-              <p class="text-sm text-zinc-400 mt-3 leading-relaxed" data-i18n="sec_contact_desc">
-                Tertarik untuk berdiskusi mengenai peluang magang, posisi junior, atau kolaborasi desain? Silakan hubungi saya melalui kontak langsung atau formulir di samping.
+              <p class="text-xs uppercase tracking-[0.2em] text-zinc-500 mb-1.5">07</p>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n="contact_title">Kontak</h2>
+              <p class="text-sm text-zinc-400 mt-2 leading-relaxed" data-i18n="contact_desc">
+                Silakan hubungi Fardan melalui kontak berikut atau kirimkan pesan langsung lewat formulir.
               </p>
             </div>
 
-            <div class="space-y-3 pt-2">
-              <!-- Email -->
-              <div class="editorial-card rounded-xl p-4 flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3.5 min-w-0">
-                  <div class="w-9 h-9 rounded-lg bg-white/[0.06] flex items-center justify-center text-white shrink-0">
-                    <i data-lucide="mail" class="w-4 h-4"></i>
-                  </div>
+            <div class="space-y-3">
+              <a href="mailto:fardanirfi01@gmail.com" class="minimal-card rounded-xl p-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <i data-lucide="mail" class="w-4 h-4 text-zinc-400 shrink-0"></i>
                   <div class="min-w-0">
-                    <p class="text-[11px] font-mono text-zinc-500">EMAIL</p>
-                    <a href="mailto:hk345026@gmail.com" class="text-sm font-medium text-white hover:underline truncate block">
-                      hk345026@gmail.com
-                    </a>
+                    <p class="text-[11px] text-zinc-500">Email</p>
+                    <p class="text-sm text-white truncate">fardanirfi01@gmail.com</p>
                   </div>
                 </div>
-                <button onclick="copyEmail()" class="p-2 rounded-lg border border-white/10 text-zinc-400 hover:text-white hover:bg-white/5 transition-colors" title="Salin Email">
-                  <i data-lucide="copy" class="w-4 h-4"></i>
-                </button>
-              </div>
-
-              <!-- WhatsApp -->
-              <a href="https://wa.me/62882008432591" target="_blank" rel="noopener noreferrer" class="editorial-card rounded-xl p-4 flex items-center justify-between gap-3 group">
-                <div class="flex items-center gap-3.5">
-                  <div class="w-9 h-9 rounded-lg bg-white/[0.06] flex items-center justify-center text-white shrink-0">
-                    <i data-lucide="message-circle" class="w-4 h-4"></i>
-                  </div>
-                  <div>
-                    <p class="text-[11px] font-mono text-zinc-500">WHATSAPP</p>
-                    <p class="text-sm font-medium text-white group-hover:underline">+62 882-0084-32591</p>
-                  </div>
-                </div>
-                <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-500 group-hover:text-white transition-colors"></i>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-500 shrink-0"></i>
               </a>
 
-              <!-- Instagram -->
-              <a href="https://instagram.com/miayam.komplit" target="_blank" rel="noopener noreferrer" class="editorial-card rounded-xl p-4 flex items-center justify-between gap-3 group">
-                <div class="flex items-center gap-3.5">
-                  <div class="w-9 h-9 rounded-lg bg-white/[0.06] flex items-center justify-center text-white shrink-0">
-                    <i data-lucide="instagram" class="w-4 h-4"></i>
-                  </div>
+              <a href="https://wa.me/6285150743093" target="_blank" rel="noopener noreferrer" class="minimal-card rounded-xl p-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <i data-lucide="phone" class="w-4 h-4 text-zinc-400 shrink-0"></i>
                   <div>
-                    <p class="text-[11px] font-mono text-zinc-500">INSTAGRAM</p>
-                    <p class="text-sm font-medium text-white group-hover:underline">@miayam.komplit</p>
+                    <p class="text-[11px] text-zinc-500">WhatsApp</p>
+                    <p class="text-sm text-white">085150743093</p>
                   </div>
                 </div>
-                <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-500 group-hover:text-white transition-colors"></i>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-500 shrink-0"></i>
+              </a>
+
+              <a href="https://instagram.com/frdnirf_" target="_blank" rel="noopener noreferrer" class="minimal-card rounded-xl p-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <i data-lucide="instagram" class="w-4 h-4 text-zinc-400 shrink-0"></i>
+                  <div>
+                    <p class="text-[11px] text-zinc-500">Instagram</p>
+                    <p class="text-sm text-white">@frdnirf_</p>
+                  </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-500 shrink-0"></i>
               </a>
             </div>
           </div>
 
-          <!-- Interactive Contact Form -->
-          <div class="lg:col-span-7 reveal" style="transition-delay: 120ms;">
-            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="editorial-card rounded-2xl p-6 sm:p-8 space-y-5">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <!-- Contact Form -->
+          <div class="md:col-span-7 reveal" style="transition-delay: 80ms;">
+            <form id="contact-form" onsubmit="sendEmailForm(event)" class="minimal-card rounded-2xl p-6 sm:p-7 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="sender-name" class="block text-xs font-mono text-zinc-400 mb-2" data-i18n="form_name_label">NAMA LENGKAP / PERUSAHAAN</label>
-                  <input 
-                    type="text" 
-                    id="sender-name" 
-                    required 
-                    placeholder="Contoh: Budi Santoso / HRD Studio"
-                    class="w-full px-4 py-3 rounded-xl bg-[#0a0a0a] border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-white transition-colors"
-                  />
+                  <label for="name" class="block text-xs text-zinc-400 mb-1.5" data-i18n="form_name">Nama</label>
+                  <input id="name" type="text" required placeholder="Nama Anda / Recruiter" class="w-full px-3.5 py-2.5 rounded-xl bg-[#09090b] border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-white" />
                 </div>
                 <div>
-                  <label for="sender-email" class="block text-xs font-mono text-zinc-400 mb-2" data-i18n="form_email_label">ALAMAT EMAIL</label>
-                  <input 
-                    type="email" 
-                    id="sender-email" 
-                    required 
-                    placeholder="nama@perusahaan.com"
-                    class="w-full px-4 py-3 rounded-xl bg-[#0a0a0a] border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-white transition-colors"
-                  />
+                  <label for="email" class="block text-xs text-zinc-400 mb-1.5" data-i18n="form_email">Email</label>
+                  <input id="email" type="email" required placeholder="email@contoh.com" class="w-full px-3.5 py-2.5 rounded-xl bg-[#09090b] border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-white" />
                 </div>
               </div>
 
               <div>
-                <label for="sender-subject" class="block text-xs font-mono text-zinc-400 mb-2" data-i18n="form_subject_label">TOPIK PESAN</label>
-                <select 
-                  id="sender-subject" 
-                  class="w-full px-4 py-3 rounded-xl bg-[#0a0a0a] border border-white/10 text-sm text-white focus:outline-none focus:border-white transition-colors"
-                >
-                  <option value="Peluang Kerja / Magang" data-i18n="opt_job">Peluang Kerja / Magang</option>
-                  <option value="Kolaborasi Proyek Desain" data-i18n="opt_collab">Kolaborasi Proyek Desain</option>
-                  <option value="Pertanyaan Umum" data-i18n="opt_general">Pertanyaan Umum</option>
-                </select>
+                <label for="message" class="block text-xs text-zinc-400 mb-1.5" data-i18n="form_msg">Pesan</label>
+                <textarea id="message" rows="4" required placeholder="Tulis pesan Anda..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#09090b] border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-white resize-none"></textarea>
               </div>
 
-              <div>
-                <label for="sender-message" class="block text-xs font-mono text-zinc-400 mb-2" data-i18n="form_msg_label">PESAN</label>
-                <textarea 
-                  id="sender-message" 
-                  rows="4" 
-                  required 
-                  placeholder="Tuliskan pesan atau detail kebutuhan Anda di sini..."
-                  class="w-full px-4 py-3 rounded-xl bg-[#0a0a0a] border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-white transition-colors resize-none"
-                ></textarea>
-              </div>
-
-              <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition-all">
-                <span data-i18n="form_submit_btn">Kirim Pesan</span>
-                <i data-lucide="send" class="w-4 h-4"></i>
+              <button type="submit" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black text-xs sm:text-sm font-semibold hover:bg-zinc-200 transition-colors">
+                <span data-i18n="form_btn">Kirim Pesan</span>
+                <i data-lucide="send" class="w-3.5 h-3.5"></i>
               </button>
+
+              <p id="form-feedback" class="text-xs text-zinc-300 hidden pt-1"></p>
             </form>
           </div>
 
@@ -879,482 +456,193 @@
 
   </main>
 
-  <!-- Minimalist Footer -->
-  <footer class="border-t border-white/[0.07] py-8 bg-[#080808] relative z-10">
-    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-      <p>© 2026 <span class="text-zinc-300 font-medium">Hasan Pratama (Tama)</span>. SMKN Tembarak — Rekayasa Perangkat Lunak.</p>
-      <a href="#top" class="inline-flex items-center gap-1.5 text-zinc-400 hover:text-white transition-colors">
-        <span data-i18n="back_to_top">Kembali ke atas</span>
-        <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
-      </a>
+  <footer class="border-t border-white/[0.08] py-7 text-xs text-zinc-500">
+    <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>© 2026 <span class="text-zinc-300">Fardan Irfi Mubarok</span> — SMKN Tembarak (RPL)</p>
+      <a href="#top" class="hover:text-white transition-colors" data-i18n="top_link">Kembali ke atas ↑</a>
     </div>
   </footer>
 
-  <!-- Modal for Upcoming Portfolio Concept -->
-  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="bg-[#111111] border border-white/15 rounded-2xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl">
-      <button onclick="closeProjectModal()" class="absolute top-5 right-5 p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10">
-        <i data-lucide="x" class="w-4 h-4"></i>
-      </button>
-      <span class="text-xs font-mono uppercase tracking-widest text-zinc-500" id="modal-tag">KONSEP PORTOFOLIO</span>
-      <h3 class="font-display text-2xl font-bold text-white mt-1 mb-3" id="modal-title">Judul Proyek</h3>
-      <p class="text-sm text-zinc-300 leading-relaxed mb-6" id="modal-desc">Deskripsi proyek...</p>
-      <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 text-xs text-zinc-400 mb-6" id="modal-note">
-        Status: Sedang dalam tahap pengerjaan dan akan diperbarui menjelang akhir masa PKL.
-      </div>
-      <div class="flex justify-end">
-        <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-full bg-white text-black text-xs font-semibold hover:bg-zinc-200 transition-colors" data-i18n="modal_close">
-          Tutup
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
-    <div class="bg-white text-black px-5 py-3 rounded-full shadow-xl flex items-center gap-2.5 text-xs font-semibold">
-      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
-      <span id="toast-message">Pesan berhasil disiapkan!</span>
-    </div>
-  </div>
-
-  <!-- Interactive JavaScript -->
   <script>
-    // Initialize Lucide Icons
     lucide.createIcons();
 
-    // Ambient Cursor & Card Spotlight Tracking
-    document.addEventListener('mousemove', (e) => {
-      document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
-      document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
-
-      document.querySelectorAll('.editorial-card').forEach(card => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--card-x', `${x}px`);
-        card.style.setProperty('--card-y', `${y}px`);
-      });
-    });
-
-    // Live Local Clock (Temanggung, WIB / UTC+7)
-    function updateTemanggungClock() {
-      const clockEl = document.getElementById('local-clock');
-      if (!clockEl) return;
-      try {
-        const now = new Date();
-        const timeStr = now.toLocaleTimeString('id-ID', {
-          timeZone: 'Asia/Jakarta',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: false
-        });
-        clockEl.textContent = `TMG • ${timeStr} WIB`;
-      } catch (err) {
-        clockEl.textContent = 'TMG • WIB';
-      }
-    }
-    updateTemanggungClock();
-    setInterval(updateTemanggungClock, 15000);
-
-    // Dynamic Typewriter Effect
-    const rolesByLang = {
-      id: [
-        "Visual Designer & Siswa RPL",
-        "Eksplorator Desain Antarmuka",
-        "Pembelajar Kreatif & JavaScript"
-      ],
-      en: [
-        "Visual Designer & Software Engineering Student",
-        "Interface Design Explorer",
-        "Creative Learner & JavaScript Developer"
-      ]
-    };
-
-    let currentLang = 'id';
-    let roleIdx = 0;
-    let charIdx = 0;
-    let isDeleting = false;
-
-    function typeLoop() {
-      const el = document.getElementById('typewriter-text');
-      if (!el) return;
-      const list = rolesByLang[currentLang];
-      const currentWord = list[roleIdx % list.length];
-
-      if (isDeleting) {
-        el.textContent = currentWord.substring(0, charIdx - 1);
-        charIdx--;
-      } else {
-        el.textContent = currentWord.substring(0, charIdx + 1);
-        charIdx++;
-      }
-
-      let speed = isDeleting ? 35 : 65;
-
-      if (!isDeleting && charIdx === currentWord.length) {
-        speed = 2000;
-        isDeleting = true;
-      } else if (isDeleting && charIdx === 0) {
-        isDeleting = false;
-        roleIdx = (roleIdx + 1) % list.length;
-        speed = 350;
-      }
-
-      setTimeout(typeLoop, speed);
-    }
-    typeLoop();
-
-    // Interactive Mini Lab Switcher
-    function setLabStyle(mode) {
-      const inner = document.getElementById('lab-card-inner');
-      const label = document.getElementById('lab-mode-label');
-      const heading = document.getElementById('lab-card-heading');
-      const btnMin = document.getElementById('lab-btn-minimal');
-      const btnEd = document.getElementById('lab-btn-editorial');
-      const btnBru = document.getElementById('lab-btn-brutalist');
-
-      [btnMin, btnEd, btnBru].forEach(b => {
-        b.className = "px-3.5 py-1.5 rounded-lg text-xs font-medium border border-white/15 text-zinc-300 hover:text-white transition-all";
-      });
-
-      if (mode === 'minimal') {
-        btnMin.className = "px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white text-black transition-all";
-        label.textContent = "MODE: MINIMALIST GRID";
-        inner.className = "p-5 rounded-lg border border-white/10 bg-zinc-900/70 transition-all duration-300";
-        heading.className = "font-display text-lg font-bold text-white mt-1";
-      } else if (mode === 'editorial') {
-        btnEd.className = "px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white text-black transition-all";
-        label.textContent = "MODE: EDITORIAL CONTRAST";
-        inner.className = "p-5 rounded-none border-l-2 border-white bg-white/[0.04] transition-all duration-300";
-        heading.className = "font-sans text-xl font-light tracking-wide text-white mt-1";
-      } else if (mode === 'brutalist') {
-        btnBru.className = "px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white text-black transition-all";
-        label.textContent = "MODE: MONO TERMINAL";
-        inner.className = "p-5 rounded-md border border-white/40 bg-black font-mono transition-all duration-300";
-        heading.className = "font-mono text-base font-semibold uppercase tracking-wider text-white mt-1";
-      }
-    }
-
-    // Mobile Menu Toggle
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    // Mobile menu
+    const mobileToggle = document.getElementById('mobile-toggle');
     const mobileMenu = document.getElementById('mobile-menu');
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-    document.querySelectorAll('.mobile-link').forEach(link => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    mobileToggle.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-nav').forEach(el => {
+      el.addEventListener('click', () => mobileMenu.classList.add('hidden'));
     });
 
-    // Scroll Reveal Observer
-    const observer = new IntersectionObserver((entries) => {
+    // Scroll reveal
+    const io = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
+        if (entry.isIntersecting) entry.target.classList.add('visible');
       });
     }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // Bilingual Dictionary (Indonesian & English)
-    const translations = {
+    // Bilingual support (ID / EN)
+    const i18n = {
       id: {
         nav_about: "Tentang",
-        nav_edu: "Pendidikan & Organisasi",
+        nav_edu: "Pendidikan",
         nav_skills: "Keahlian",
-        nav_work: "Portofolio",
+        nav_portfolio: "Portofolio",
         nav_achievements: "Pencapaian",
         nav_contact: "Kontak",
-        hero_status: "Siswa Magang (PKL) — SMKN Tembarak • Terbuka untuk Peluang Kerja & Magang",
-        hero_nick_prefix: "Dipanggil",
-        hero_tagline: "Siswa kelas 12 jurusan Rekayasa Perangkat Lunak (RPL) di SMKN Tembarak yang berfokus pada desain visual minimalis dan pengembangan antarmuka interaktif berbasis JavaScript.",
-        hero_cta_primary: "Hubungi Saya",
-        hero_cta_secondary: "Lihat Eksplorasi & Karya",
-        photo_badge: "Foto Profil",
-        card_role_label: "Status Saat Ini",
-        card_role_value: "Peserta Magang (PKL)",
-        sec_about_tag: "PROFIL",
-        sec_about_title: "Tentang Saya",
-        bio_paragraph_1: "Saya adalah siswa kelas 12 jurusan Rekayasa Perangkat Lunak (RPL) di SMKN Tembarak. Saya memiliki minat yang besar dalam bidang desain dan ingin terus memperdalam kemampuan saya.",
-        bio_paragraph_2: "Saya senang belajar hal baru dan mengembangkan kreativitas melalui desain, sekaligus memadukannya dengan logika pemrograman web menggunakan JavaScript. Saat ini saya fokus menyelesaikan program magang (PKL) dan menyiapkan diri untuk berkarier secara profesional di industri kreatif maupun teknologi.",
-        bio_quote: "“Desain yang baik bukan sekadar terlihat rapi, tetapi mampu menyampaikan pesan secara jujur, jelas, dan mudah dipahami.”",
-        pillar_1_label: "FOKUS UTAMA",
-        pillar_1_val: "Desain & Web Frontend",
-        pillar_2_label: "KARAKTER KERJA",
-        pillar_2_val: "Disiplin & Adaptif",
-        pillar_3_label: "TARGET KARIER",
-        pillar_3_val: "Magang & Junior Role",
-        sec_edu_tag: "AKADEMIK",
-        sec_edu_title: "Riwayat Pendidikan",
-        edu_now: "Sekarang",
-        edu_smk_major: "Jurusan Rekayasa Perangkat Lunak (RPL) — Kelas 12",
-        edu_smp_desc: "Pendidikan Menengah Pertama",
-        edu_mi_desc: "Pendidikan Dasar",
-        sec_org_tag: "PENGALAMAN",
-        sec_org_title: "Magang & Organisasi",
-        org_intern_badge: "SEDANG BERJALAN",
-        org_intern_title: "Praktik Kerja Lapangan (Magang)",
-        org_intern_desc: "Mengasah kemampuan teknis dan profesionalisme kerja di lingkungan industri sebelum kelulusan SMK.",
-        org_extra_label: "EKSTRAKURIKULER SEKOLAH",
-        org_tonti_desc: "Melatih kedisiplinan tinggi, ketahanan mental, kerja sama tim yang solid, serta kepemimpinan baris-berbaris.",
-        org_pramuka_desc: "Mengembangkan kemandirian, tanggung jawab sosial, pemecahan masalah di lapangan, dan kolaborasi kelompok.",
-        sec_skill_tag: "KOMPETENSI",
-        sec_skill_title: "Keahlian Utama",
-        sec_skill_subtitle: "Kombinasi kepekaan visual dan pemahaman logika pemrograman untuk membangun tampilan web yang rapi dan fungsional.",
-        skill_design_level: "Tingkat: Menengah",
-        skill_design_name: "Desain Visual & UI",
-        skill_design_desc: "Mampu merancang tata letak yang bersih, pemilihan tipografi yang proporsional, komposisi warna monokrom/minimalis, serta aset visual kreatif.",
-        skill_js_level: "Pengembangan Web",
-        skill_js_desc: "Mengimplementasikan interaktivitas halaman web, manipulasi DOM, validasi formulir, serta logika frontend modern yang responsif.",
-        skill_proficiency: "Penguasaan",
-        sec_work_tag: "PORTOFOLIO",
-        sec_work_title: "Karya & Eksplorasi",
-        work_timeline_badge: "Target Rilis Karya: Akhir Masa PKL",
-        lab_badge: "MINI LAB INTERAKTIF — DESAIN & JS",
-        lab_title: "Uji Coba Eksplorasi Antarmuka",
-        lab_desc: "Sambil menunggu proyek utama PKL dipublikasikan, coba ubah parameter desain komponen di samping secara langsung menggunakan kontrol JavaScript di bawah ini.",
-        work_status_soon: "Dalam Proses",
-        work_1_title: "Eksplorasi Desain Antarmuka",
-        work_1_desc: "Konsep tata letak antarmuka pengguna modern dengan pendekatan minimalis hitam-putih. Akan dipublikasikan setelah finalisasi.",
-        work_2_title: "Aplikasi Web Interaktif JS",
-        work_2_desc: "Proyek pengembangan aplikasi berbasis JavaScript yang dikerjakan sebagai bagian dari pembelajaran RPL & PKL.",
-        work_3_title: "Proyek Akhir PKL 2026",
-        work_3_desc: "Dokumentasi karya utama hasil Praktik Kerja Lapangan di SMKN Tembarak yang siap dipresentasikan kepada recruiter.",
-        work_detail_btn: "Detail Konsep",
-        sec_ach_tag: "REKAM JEJAK",
-        sec_ach_title: "Pencapaian & Sertifikasi",
-        sec_ach_desc: "Catatan partisipasi aktif, pembinaan karakter, serta pencapaian kompetensi selama menempuh pendidikan di SMKN Tembarak.",
-        ach_1_title: "Anggota Aktif Pleton Inti (Tonti)",
-        ach_1_sub: "SMKN Tembarak — Kedisiplinan & Kepemimpinan",
-        ach_2_title: "Anggota Aktif Ekstrakurikuler Pramuka",
-        ach_2_sub: "SMKN Tembarak — Kerja Sama Tim & Kemandirian",
-        ach_3_title: "Peserta Program Praktik Kerja Lapangan (PKL)",
-        ach_3_sub: "Kompetensi Keahlian Rekayasa Perangkat Lunak (RPL)",
-        sec_contact_tag: "KOLABORASI",
-        sec_contact_title: "Mari Terhubung",
-        sec_contact_desc: "Tertarik untuk berdiskusi mengenai peluang magang, posisi junior, atau kolaborasi desain? Silakan hubungi saya melalui kontak langsung atau formulir di samping.",
-        form_name_label: "NAMA LENGKAP / PERUSAHAAN",
-        form_email_label: "ALAMAT EMAIL",
-        form_subject_label: "TOPIK PESAN",
-        opt_job: "Peluang Kerja / Magang",
-        opt_collab: "Kolaborasi Proyek Desain",
-        opt_general: "Pertanyaan Umum",
-        form_msg_label: "PESAN",
-        form_submit_btn: "Kirim Pesan",
-        back_to_top: "Kembali ke atas",
-        modal_close: "Tutup"
+        hero_role: "Magang • SMKN Tembarak (RPL)",
+        hero_kicker: "PROFIL PRIBADI & PORTOFOLIO",
+        hero_nickname_label: "Nama panggilan:",
+        hero_summary: "Siswa SMKN Tembarak jurusan Rekayasa Perangkat Lunak (RPL) yang memiliki ketertarikan di bidang teknologi, pemrograman, dan desain, serta terus belajar dan menambah pengalaman untuk menghadapi dunia kerja.",
+        cta_contact: "Hubungi Fardan",
+        cta_portfolio: "Lihat Portofolio",
+        photo_status_label: "Foto Profil",
+        photo_status_val: "Siap Dipasang",
+        about_title: "Tentang Saya",
+        about_p1: "Saya adalah siswa SMKN Tembarak jurusan Rekayasa Perangkat Lunak (RPL) yang memiliki ketertarikan di bidang teknologi dan pemrograman. Saya senang belajar hal-hal baru, mengembangkan kemampuan, serta menambah pengalaman untuk mempersiapkan diri menghadapi dunia kerja.",
+        about_p2: "Saat ini saya menjalani peran magang dengan fokus pada pembelajaran berkelanjutan, ketelitian dalam desain, dan kesiapan beradaptasi di lingkungan profesional.",
+        meta_focus_lbl: "Minat Utama",
+        meta_focus_val: "Teknologi & Desain",
+        meta_exp_lbl: "Pengalaman",
+        meta_exp_val: "Tahap Awal / Magang",
+        meta_target_lbl: "Target Selesai",
+        meta_target_val: "Akhir PKL",
+        edu_title: "Riwayat Pendidikan",
+        edu_present: "sekarang",
+        edu_smk: "Jurusan Rekayasa Perangkat Lunak (RPL)",
+        edu_mts: "Pendidikan Menengah Pertama",
+        edu_sd: "Pendidikan Dasar",
+        exp_title: "Pengalaman & Organisasi",
+        exp_badge: "Catatan Saat Ini",
+        exp_heading: "Fokus Pembelajaran & Tahap Magang",
+        exp_desc: "Belum mengikuti organisasi serta belum memiliki riwayat pengalaman kerja atau magang sebelumnya. Saat ini berada pada tahap magang dan terus mengumpulkan pengalaman praktis selama masa PKL.",
+        skill_title: "Keahlian",
+        skill_design_badge: "Desain: Menengah",
+        skill_design_title: "Desain",
+        skill_design_desc: "Memiliki kemampuan desain pada tingkat menengah dengan pendekatan tata letak yang rapi, sederhana, dan berfokus pada keterbacaan.",
+        skill_tech_badge: "RPL & Eksplorasi",
+        skill_tech_title: "Teknologi & Pemrograman",
+        skill_tech_desc: "Sedang mendalami dasar pemrograman dan pengembangan web di jurusan RPL SMKN Tembarak untuk mendukung karya portofolio ke depan.",
+        port_title: "Portofolio & Karya",
+        port_status_badge: "Portofolio: Belum Ada • Target Akhir PKL",
+        port_kicker: "ARSIP KARYA MENDATANG",
+        port_heading: "Karya sedang disiapkan selama masa magang / PKL",
+        port_desc: "Saat ini karya yang dipajang belum tersedia. Proyek desain dan pengembangan web hasil pembelajaran serta kegiatan magang akan ditambahkan secara bertahap hingga target selesai pada akhir PKL.",
+        port_cta: "Tanyakan Info Terbaru",
+        ach_title: "Pencapaian & Sertifikasi",
+        ach_1_title: "Pelajar Jurusan Rekayasa Perangkat Lunak (RPL)",
+        ach_1_sub: "SMKN Tembarak (2024 — sekarang)",
+        ach_2_title: "Tahap Pelaksanaan Magang / PKL",
+        ach_2_sub: "Pengumpulan sertifikasi & dokumentasi hasil kerja dijadwalkan hingga akhir PKL",
+        ach_2_tag: "Proses",
+        contact_title: "Kontak",
+        contact_desc: "Silakan hubungi Fardan melalui kontak berikut atau kirimkan pesan langsung lewat formulir.",
+        form_name: "Nama",
+        form_email: "Email",
+        form_msg: "Pesan",
+        form_btn: "Kirim Pesan",
+        top_link: "Kembali ke atas ↑"
       },
       en: {
         nav_about: "About",
-        nav_edu: "Education & Org",
+        nav_edu: "Education",
         nav_skills: "Skills",
-        nav_work: "Portfolio",
+        nav_portfolio: "Portfolio",
         nav_achievements: "Achievements",
         nav_contact: "Contact",
-        hero_status: "Intern Student — SMKN Tembarak • Open to Job & Internship Opportunities",
-        hero_nick_prefix: "Known as",
-        hero_tagline: "12th-grade Software Engineering (RPL) student at SMKN Tembarak focusing on minimalist visual design and interactive JavaScript web interfaces.",
-        hero_cta_primary: "Contact Me",
-        hero_cta_secondary: "Explore Work & Concepts",
-        photo_badge: "Profile Photo",
-        card_role_label: "Current Role",
-        card_role_value: "Intern (PKL)",
-        sec_about_tag: "PROFILE",
-        sec_about_title: "About Me",
-        bio_paragraph_1: "I am a 12th-grade student majoring in Software Engineering (RPL) at SMKN Tembarak. I have a strong passion for design and am committed to continuously sharpening my creative skills.",
-        bio_paragraph_2: "I enjoy learning new things and expressing creativity through design while combining it with web programming logic in JavaScript. Currently, I am completing my internship (PKL) and preparing for professional opportunities in the creative and tech industries.",
-        bio_quote: "“Good design is not merely looking neat—it is communicating a message honestly, clearly, and effortlessly.”",
-        pillar_1_label: "CORE FOCUS",
-        pillar_1_val: "Design & Frontend Web",
-        pillar_2_label: "WORK ETHIC",
-        pillar_2_val: "Disciplined & Adaptive",
-        pillar_3_label: "CAREER GOAL",
-        pillar_3_val: "Internship & Junior Role",
-        sec_edu_tag: "ACADEMICS",
-        sec_edu_title: "Education History",
-        edu_now: "Present",
-        edu_smk_major: "Software Engineering (RPL) — Grade 12",
-        edu_smp_desc: "Junior High School",
-        edu_mi_desc: "Elementary School",
-        sec_org_tag: "EXPERIENCE",
-        sec_org_title: "Internship & Organizations",
-        org_intern_badge: "ONGOING",
-        org_intern_title: "Industrial Internship (PKL)",
-        org_intern_desc: "Building technical proficiency and workplace professionalism prior to vocational high school graduation.",
-        org_extra_label: "SCHOOL EXTRACURRICULAR",
-        org_tonti_desc: "Cultivated high discipline, mental resilience, cohesive teamwork, and marching leadership.",
-        org_pramuka_desc: "Developed self-reliance, social responsibility, field problem-solving, and group collaboration.",
-        sec_skill_tag: "COMPETENCIES",
-        sec_skill_title: "Core Skills",
-        sec_skill_subtitle: "Blending visual sensitivity with programming logic to craft clean and functional web interfaces.",
-        skill_design_level: "Level: Intermediate",
-        skill_design_name: "Visual & UI Design",
-        skill_design_desc: "Capable of crafting clean layouts, balanced typography, monochrome/minimalist color systems, and creative visual assets.",
-        skill_js_level: "Web Development",
-        skill_js_desc: "Implementing interactive web features, DOM manipulation, form validation, and responsive frontend logic.",
-        skill_proficiency: "Proficiency",
-        sec_work_tag: "PORTFOLIO",
-        sec_work_title: "Work & Explorations",
-        work_timeline_badge: "Target Release: End of Internship",
-        lab_badge: "INTERACTIVE MINI LAB — DESIGN & JS",
-        lab_title: "Live Interface Style Sandbox",
-        lab_desc: "While main internship projects are being finalized, test real-time component styling powered by JavaScript DOM manipulation below.",
-        work_status_soon: "In Progress",
-        work_1_title: "Interface Design Exploration",
-        work_1_desc: "Modern user interface layout concepts with a minimalist black-and-white aesthetic. Publishing upon completion.",
-        work_2_title: "Interactive JS Web App",
-        work_2_desc: "JavaScript-based web application developed as part of Software Engineering coursework and internship.",
-        work_3_title: "2026 Internship Capstone Project",
-        work_3_desc: "Primary project showcase from my SMKN Tembarak internship, prepared for recruiter review.",
-        work_detail_btn: "Concept Details",
-        sec_ach_tag: "TRACK RECORD",
-        sec_ach_title: "Achievements & Certifications",
-        sec_ach_desc: "Highlights of active participation, character leadership, and competency milestones at SMKN Tembarak.",
-        ach_1_title: "Active Member of Pleton Inti (Honor Guard)",
-        ach_1_sub: "SMKN Tembarak — Discipline & Leadership",
-        ach_2_title: "Active Member of Pramuka (Scouts)",
-        ach_2_sub: "SMKN Tembarak — Teamwork & Self-Reliance",
-        ach_3_title: "Industrial Internship (PKL) Participant",
-        ach_3_sub: "Software Engineering Competency Program",
-        sec_contact_tag: "COLLABORATION",
-        sec_contact_title: "Get in Touch",
-        sec_contact_desc: "Interested in discussing internship opportunities, junior roles, or design collaborations? Reach out directly or send a message via the form.",
-        form_name_label: "FULL NAME / COMPANY",
-        form_email_label: "EMAIL ADDRESS",
-        form_subject_label: "SUBJECT",
-        opt_job: "Job / Internship Opportunity",
-        opt_collab: "Design Project Collaboration",
-        opt_general: "General Inquiry",
-        form_msg_label: "MESSAGE",
-        form_submit_btn: "Send Message",
-        back_to_top: "Back to top",
-        modal_close: "Close"
+        hero_role: "Internship • SMKN Tembarak (Software Engineering)",
+        hero_kicker: "PERSONAL PROFILE & PORTFOLIO",
+        hero_nickname_label: "Nickname:",
+        hero_summary: "A Software Engineering (RPL) student at SMKN Tembarak interested in technology, programming, and design, eager to learn new things, build skills, and gain experience for the workforce.",
+        cta_contact: "Contact Fardan",
+        cta_portfolio: "View Portfolio",
+        photo_status_label: "Profile Photo",
+        photo_status_val: "Ready to Insert",
+        about_title: "About Me",
+        about_p1: "I am a Software Engineering (RPL) student at SMKN Tembarak with an interest in technology and programming. I enjoy learning new things, developing my skills, and gaining experience to prepare for the world of work.",
+        about_p2: "I am currently in an internship stage focused on continuous learning, visual care in design, and adapting to professional environments.",
+        meta_focus_lbl: "Core Interest",
+        meta_focus_val: "Tech & Design",
+        meta_exp_lbl: "Experience",
+        meta_exp_val: "Early Stage / Internship",
+        meta_target_lbl: "Target Completion",
+        meta_target_val: "End of Internship",
+        edu_title: "Education History",
+        edu_present: "present",
+        edu_smk: "Software Engineering (RPL)",
+        edu_mts: "Junior High School",
+        edu_sd: "Elementary School",
+        exp_title: "Experience & Organizations",
+        exp_badge: "Current Note",
+        exp_heading: "Learning Focus & Internship Stage",
+        exp_desc: "Not currently part of an organization and no prior work or internship experience yet. Currently participating in internship (PKL) and building practical experience along the way.",
+        skill_title: "Skills",
+        skill_design_badge: "Design: Intermediate",
+        skill_design_title: "Design",
+        skill_design_desc: "Intermediate design skills with a clean, minimalist layout approach focused on clarity and readability.",
+        skill_tech_badge: "RPL & Exploration",
+        skill_tech_title: "Technology & Programming",
+        skill_tech_desc: "Exploring programming fundamentals and web development in the RPL program at SMKN Tembarak to support upcoming portfolio work.",
+        port_title: "Portfolio & Work",
+        port_status_badge: "Portfolio: Not Yet Available • Target End of PKL",
+        port_kicker: "UPCOMING WORK ARCHIVE",
+        port_heading: "Projects being prepared during internship / PKL",
+        port_desc: "No published projects yet. Design and web projects from coursework and internship activities will be added gradually up to the target completion at the end of PKL.",
+        port_cta: "Ask for Updates",
+        ach_title: "Achievements & Certifications",
+        ach_1_title: "Software Engineering (RPL) Student",
+        ach_1_sub: "SMKN Tembarak (2024 — present)",
+        ach_2_title: "Internship (PKL) Stage",
+        ach_2_sub: "Certifications and work documentation scheduled through the end of internship",
+        ach_2_tag: "In Progress",
+        contact_title: "Contact",
+        contact_desc: "Reach out to Fardan via the links below or send a message directly using the form.",
+        form_name: "Name",
+        form_email: "Email",
+        form_msg: "Message",
+        form_btn: "Send Message",
+        top_link: "Back to top ↑"
       }
     };
 
-    function setLanguage(lang) {
+    let currentLang = 'id';
+
+    function setLang(lang) {
       currentLang = lang;
       document.documentElement.lang = lang;
+      const btnId = document.getElementById('btn-id');
+      const btnEn = document.getElementById('btn-en');
 
-      // Update toggle button styles
-      const btnId = document.getElementById('btn-lang-id');
-      const btnEn = document.getElementById('btn-lang-en');
       if (lang === 'id') {
-        btnId.className = "px-2.5 py-1 rounded-full bg-white text-black transition-all";
-        btnEn.className = "px-2.5 py-1 rounded-full text-zinc-400 hover:text-white transition-all";
+        btnId.className = "px-2.5 py-1 rounded-full bg-white text-black transition-colors";
+        btnEn.className = "px-2.5 py-1 rounded-full text-zinc-400 hover:text-white transition-colors";
       } else {
-        btnEn.className = "px-2.5 py-1 rounded-full bg-white text-black transition-all";
-        btnId.className = "px-2.5 py-1 rounded-full text-zinc-400 hover:text-white transition-all";
+        btnEn.className = "px-2.5 py-1 rounded-full bg-white text-black transition-colors";
+        btnId.className = "px-2.5 py-1 rounded-full text-zinc-400 hover:text-white transition-colors";
       }
 
-      // Reset typewriter cleanly for new language
-      charIdx = 0;
-      isDeleting = false;
-
-      // Translate all elements with data-i18n
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (translations[lang][key]) {
-          el.textContent = translations[lang][key];
-        }
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
       });
     }
 
-    // Project Concept Modal Logic
-    const projectDetails = {
-      1: {
-        id: {
-          tag: "KONSEP 01 • UI / VISUAL DESIGN",
-          title: "Eksplorasi Desain Antarmuka Minimalis",
-          desc: "Studi eksplorasi tata letak antarmuka modern yang mengutamakan hierarki tipografi, ruang kosong (whitespace), serta kontras hitam-putih untuk pengalaman membaca yang nyaman.",
-          note: "Target publikasi: Akhir masa PKL 2026."
-        },
-        en: {
-          tag: "CONCEPT 01 • UI / VISUAL DESIGN",
-          title: "Minimalist Interface Design Exploration",
-          desc: "An exploratory study of modern interface layouts prioritizing typographic hierarchy, whitespace, and monochrome contrast for effortless readability.",
-          note: "Target release: End of 2026 Internship."
-        }
-      },
-      2: {
-        id: {
-          tag: "KONSEP 02 • JAVASCRIPT FRONTEND",
-          title: "Aplikasi Web Interaktif Berbasis JavaScript",
-          desc: "Implementasi logika JavaScript murni untuk mengelola interaksi pengguna, transisi elemen dinamis, serta validasi data secara responsif tanpa ketergantungan framework berat.",
-          note: "Target publikasi: Akhir masa PKL 2026."
-        },
-        en: {
-          tag: "CONCEPT 02 • JAVASCRIPT FRONTEND",
-          title: "Interactive JavaScript Web Application",
-          desc: "Pure JavaScript implementation handling user interactions, dynamic DOM transitions, and responsive data validation without heavy framework overhead.",
-          note: "Target release: End of 2026 Internship."
-        }
-      },
-      3: {
-        id: {
-          tag: "KONSEP 03 • LAPORAN & KARYA PKL",
-          title: "Proyek Akhir Praktik Kerja Lapangan 2026",
-          desc: "Rangkuman studi kasus nyata yang dikerjakan selama masa magang di SMKN Tembarak, mencakup proses perancangan desain hingga implementasi kode web.",
-          note: "Target publikasi: Akhir masa PKL 2026."
-        },
-        en: {
-          tag: "CONCEPT 03 • INTERNSHIP CAPSTONE",
-          title: "2026 Industrial Internship Capstone Project",
-          desc: "A comprehensive case study built during my SMKN Tembarak internship, covering end-to-end visual design through web implementation.",
-          note: "Target release: End of 2026 Internship."
-        }
-      }
-    };
-
-    function openProjectModal(id) {
-      const data = projectDetails[id][currentLang];
-      document.getElementById('modal-tag').textContent = data.tag;
-      document.getElementById('modal-title').textContent = data.title;
-      document.getElementById('modal-desc').textContent = data.desc;
-      document.getElementById('modal-note').textContent = data.note;
-      const modal = document.getElementById('project-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeProjectModal() {
-      const modal = document.getElementById('project-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    // Toast Notification Helper
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-message').textContent = msg;
-      toast.classList.remove('translate-y-20', 'opacity-0');
-      setTimeout(() => {
-        toast.classList.add('translate-y-20', 'opacity-0');
-      }, 3200);
-    }
-
-    // Copy Email Action
-    function copyEmail() {
-      navigator.clipboard.writeText('hk345026@gmail.com');
-      showToast(currentLang === 'id' ? 'Email hk345026@gmail.com berhasil disalin!' : 'Email hk345026@gmail.com copied!');
-    }
-
-    // Contact Form Submit -> Opens pre-filled mailto & shows confirmation
-    function handleContactSubmit(e) {
+    function sendEmailForm(e) {
       e.preventDefault();
-      const name = document.getElementById('sender-name').value.trim();
-      const email = document.getElementById('sender-email').value.trim();
-      const subject = document.getElementById('sender-subject').value;
-      const message = document.getElementById('sender-message').value.trim();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const feedback = document.getElementById('form-feedback');
 
-      const mailtoBody = encodeURIComponent(`Halo Tama,\n\nNama: ${name}\nEmail: ${email}\n\nPesan:\n${message}`);
-      const mailtoLink = `mailto:hk345026@gmail.com?subject=${encodeURIComponent(subject + ' - ' + name)}&body=${mailtoBody}`;
+      const subject = encodeURIComponent(`Pesan untuk Fardan dari ${name}`);
+      const body = encodeURIComponent(`Nama: ${name}\nEmail: ${email}\n\nPesan:\n${message}`);
+      window.location.href = `mailto:fardanirfi01@gmail.com?subject=${subject}&body=${body}`;
 
-      showToast(currentLang === 'id' ? 'Membuka aplikasi email untuk mengirim pesan...' : 'Opening email client to send message...');
-      setTimeout(() => {
-        window.location.href = mailtoLink;
-      }, 600);
+      feedback.classList.remove('hidden');
+      feedback.textContent = currentLang === 'id'
+        ? "Aplikasi email dibuka untuk mengirim pesan ke fardanirfi01@gmail.com."
+        : "Email client opened to send your message to fardanirfi01@gmail.com.";
     }
   </script>
 </body>
