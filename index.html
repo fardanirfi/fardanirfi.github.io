@@ -19,7 +19,7 @@ body{font-family:'Poppins',system-ui,sans-serif;background:#000;color:#fff;line-
 a{color:inherit}
 ::selection{background:var(--lime);color:#0a0a0a}
 
-/* ---------- fixed UI ---------- */
+/* ---------- fixed UI (inverts over black/white slides) ---------- */
 .ui{position:fixed;left:0;right:0;z-index:50;color:#fff;transition:color .3s;pointer-events:none}
 .ui.onlight{color:#0a0a0a;--navbg:#c8f23a}.ui{--navbg:#0a0a0a}
 .ui *{pointer-events:auto}
@@ -121,10 +121,8 @@ h1 span,h2 span{color:var(--mut);font-weight:300}
 .checker{background:conic-gradient(#e4e4e2 25%,#fff 0 50%,#e4e4e2 0 75%,#fff 0) 0 0/22px 22px}
 .dark .win.cardw{box-shadow:8px 8px 0 rgba(255,255,255,.35)}
 
-/* foto: warna asli, tanpa filter */
 .photo{position:relative;aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden;color:#0a0a0a}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
-.photo img[hidden]{display:none}
 .pw{height:clamp(120px,22vh,200px);display:flex;flex-direction:column}.pw .photo{flex:1;min-height:0}.pw .photo{aspect-ratio:auto;height:100%}
 .avatar{width:64px;height:64px;border-radius:50%;border:2px solid var(--ink);overflow:hidden;position:relative;flex:none}
 .avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
@@ -183,7 +181,7 @@ h1 span,h2 span{color:var(--mut);font-weight:300}
 .note{font-size:.78rem;color:var(--mut);margin-top:10px}
 .foot{margin-top:clamp(14px,3vh,26px);font-size:.82rem;color:var(--mut)}
 
-/* ---------- layar kecil (tetap horizontal) ---------- */
+/* ---------- mobile: vertical ---------- */
 @media(max-width:1000px){
   .inner{grid-template-columns:minmax(0,1fr);min-height:0}
   .wg{grid-template-columns:1fr}
@@ -276,8 +274,8 @@ h1 span,h2 span{color:var(--mut);font-weight:300}
         <div class="win cardw" style="position:absolute;left:0;bottom:2%;width:min(54%,270px);z-index:5">
           <div class="tb"><i></i><i></i><i></i><span>fardan.jpg</span></div>
           <div class="photo checker">
-            <img id="photo" src="" alt="Foto Fardan Irfi Mubarok" hidden>
-            <div class="ph" id="ph">F<small data-i18n="photo_ph">FOTO SEGERA DIPASANG</small></div>
+            <img id="photo" src="fardan.jpg" alt="Foto Fardan Irfi Mubarok" onerror="this.style.display='none'; document.getElementById('ph').style.display='block';">
+            <div class="ph" id="ph" style="display:none;">F<small data-i18n="photo_ph">FOTO SEGERA DIPASANG</small></div>
           </div>
         </div>
         <div class="cube-scene" style="right:8%;bottom:6%"><div class="cube" style="--s:min(86px,11vh)"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></div></div>
@@ -443,7 +441,7 @@ const T = {
     wa_hi:"Hello Fardan, I'm"
   }
 };
-const PHOTO = "foto-fardan.jpg"; // taruh file foto di folder yang sama dengan index.html, lalu isi namanya di sini
+const PHOTO = "fardan.jpg";
 const WA = "6285150743093";
 let lang = "id";
 try { const s = localStorage.getItem("lang"); if (s === "en" || s === "id") lang = s; } catch(e){}
@@ -458,16 +456,22 @@ function apply(){
 }
 document.getElementById("lang").onclick = ()=>{ lang = lang==="id" ? "en" : "id"; try{localStorage.setItem("lang",lang)}catch(e){} apply(); };
 document.getElementById("burger").onclick = ()=>document.getElementById("links").classList.toggle("open");
-document.querySelectorAll('img.pimg').forEach(i=>{if(PHOTO)i.src=PHOTO});
-if (PHOTO){ const i=document.getElementById("photo"); i.src=PHOTO; i.hidden=false; document.getElementById("ph").hidden=true; }
 
-/* slide horizontal */
+if (PHOTO) {
+  document.querySelectorAll('img.pimg').forEach(i => { i.src = PHOTO; });
+  const mainPhoto = document.getElementById("photo");
+  if (mainPhoto) mainPhoto.src = PHOTO;
+}
+
+/* horizontal slides */
 const track = document.getElementById("track");
 const slides = [...track.querySelectorAll(".slide")];
+const desktop = ()=>true;
 let cur = 0, lock = false;
 function goTo(i){
   i = Math.max(0, Math.min(slides.length-1, i));
-  track.scrollTo({left: slides[i].offsetLeft, behavior:"smooth"});
+  if (desktop()) track.scrollTo({left: slides[i].offsetLeft, behavior:"smooth"});
+  else slides[i].scrollIntoView({behavior:"smooth", block:"start"});
   document.getElementById("links").classList.remove("open");
 }
 function setActive(i){
@@ -480,6 +484,7 @@ function setActive(i){
   document.getElementById("next").disabled = i===slides.length-1;
 }
 track.addEventListener("scroll",()=>{
+  if(!desktop()) return;
   const i = Math.round(track.scrollLeft / track.clientWidth);
   if(i!==cur) setActive(Math.max(0,Math.min(slides.length-1,i)));
 },{passive:true});
@@ -487,7 +492,7 @@ document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",e=>
 document.getElementById("prev").onclick=()=>goTo(cur-1);
 document.getElementById("next").onclick=()=>goTo(cur+1);
 track.addEventListener("wheel",e=>{
-  if(Math.abs(e.deltaX)>Math.abs(e.deltaY)) return;
+  if(!desktop() || Math.abs(e.deltaX)>Math.abs(e.deltaY)) return;
   const p=e.target.closest(".slide"), dy=e.deltaY;
   const canScroll = p && p.scrollHeight>p.clientHeight+2 && ((dy>0 && p.scrollTop+p.clientHeight<p.scrollHeight-2)||(dy<0 && p.scrollTop>0));
   if(canScroll) return;
@@ -496,7 +501,7 @@ track.addEventListener("wheel",e=>{
   lock=true; goTo(cur+(dy>0?1:-1)); setTimeout(()=>lock=false,700);
 },{passive:false});
 document.addEventListener("keydown",e=>{
-  if(/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if(!desktop() || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
   if(e.key==="ArrowRight"||e.key==="PageDown") goTo(cur+1);
   if(e.key==="ArrowLeft"||e.key==="PageUp") goTo(cur-1);
 });
@@ -507,7 +512,7 @@ document.getElementById("form").addEventListener("submit",e=>{
   window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(d.wa_hi+" "+n+".\n\n"+m),"_blank","noopener");
 });
 document.getElementById("yr").textContent = new Date().getFullYear();
-window.addEventListener("resize",()=>track.scrollTo({left:slides[cur].offsetLeft}));
+window.addEventListener("resize",()=>{ if(desktop()) track.scrollTo({left:slides[cur].offsetLeft}); });
 apply(); setActive(0);
 </script>
 </body>
