@@ -448,7 +448,37 @@ const T = {
    Taruh file foto di folder yang sama dengan index.html.
    Kode mencoba nama-nama di bawah ini satu per satu.
    Kalau nama fotomu beda, tambahkan di daftar ini. */
-const PHOTOS = ["file:///C:/Users/User/Downloads/fardan.jpg.jpeg","fardan.jpg.jpeg","fardan.jpg","foto-fardan.jpg"];
+const PHOTOS = [
+    "./fardan.jpg.jpeg",
+    "./fardan.jpg",
+    "./foto-fardan.jpg"
+];
+
+function loadProfilePhoto() {
+    const images = document.querySelectorAll("#photo, .pimg");
+    let index = 0;
+
+    function tryNext(img) {
+        if (index >= PHOTOS.length) {
+            console.error("Foto profil tidak ditemukan!");
+            return;
+        }
+
+        img.src = PHOTOS[index];
+
+        img.onerror = function() {
+            index++;
+            tryNext(img);
+        };
+    }
+
+    images.forEach(img => {
+        index = 0;
+        tryNext(img);
+    });
+}
+
+loadProfilePhoto();
 function setPhoto(src){
   document.querySelectorAll('img.pimg').forEach(i=>{ i.src=src; });
   const h=document.getElementById("photo"); h.src=src; h.hidden=false;
