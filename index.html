@@ -19,7 +19,7 @@ body{font-family:'Poppins',system-ui,sans-serif;background:#000;color:#fff;line-
 a{color:inherit}
 ::selection{background:var(--lime);color:#0a0a0a}
 
-/* ---------- fixed UI ---------- */
+/* ---------- fixed UI (inverts over black/white slides) ---------- */
 .ui{position:fixed;left:0;right:0;z-index:50;color:#fff;transition:color .3s;pointer-events:none}
 .ui.onlight{color:#0a0a0a;--navbg:#c8f23a}.ui{--navbg:#0a0a0a}
 .ui *{pointer-events:auto}
@@ -36,7 +36,7 @@ a{color:inherit}
 .bot{bottom:0;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:20px clamp(20px,4vw,56px)}
 .cnt{font-size:.85rem;letter-spacing:.16em;font-weight:500;min-width:84px}
 .prog{height:1px;background:color-mix(in srgb,currentColor 35%,transparent);position:relative}
-.prog i{position:absolute;left:0;top:-1px;height:3px;background:currentColor;width:16.6%;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.prog i{position:absolute;left:0;top:-1px;height:3px;background:currentColor;width:14.28%;transition:width .5s cubic-bezier(.2,.8,.2,1)}
 .arrows{display:flex;gap:8px}
 .arrows button{width:42px;height:42px;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center;transition:.2s}
 .arrows button:hover:not(:disabled){background:currentColor;color:var(--navbg,#000)}
@@ -121,7 +121,6 @@ h1 span,h2 span{color:var(--mut);font-weight:300}
 .checker{background:conic-gradient(#e4e4e2 25%,#fff 0 50%,#e4e4e2 0 75%,#fff 0) 0 0/22px 22px}
 .dark .win.cardw{box-shadow:8px 8px 0 rgba(255,255,255,.35)}
 
-/* foto: warna asli, tanpa filter */
 .photo{position:relative;aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden;color:#0a0a0a}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
 .photo img[hidden]{display:none}
@@ -183,11 +182,78 @@ h1 span,h2 span{color:var(--mut);font-weight:300}
 .note{font-size:.78rem;color:var(--mut);margin-top:10px}
 .foot{margin-top:clamp(14px,3vh,26px);font-size:.82rem;color:var(--mut)}
 
-/* ---------- layar kecil (tetap horizontal) ---------- */
+/* ---------- Part of Me Custom Styles ---------- */
+.pom-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 2vw, 24px);
+  width: 100%;
+  margin-top: clamp(10px, 2vh, 20px);
+}
+.pom-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surf);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  color: var(--ink);
+  overflow: hidden;
+}
+.pom-content {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 14px;
+  padding: 14px;
+  align-items: center;
+  flex: 1;
+}
+.pom-img-wrap {
+  width: 110px;
+  height: 110px;
+  border: 1.5px solid var(--ink);
+  position: relative;
+  overflow: hidden;
+  background: #222;
+}
+.pom-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pom-info h3 {
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+.pom-songs {
+  list-style: none;
+  font-size: clamp(0.78rem, 0.9vw, 0.88rem);
+  color: var(--mut);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.pom-songs li {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pom-songs li::before {
+  content: "— ";
+  color: var(--acc);
+}
+
+/* ---------- mobile: vertical ---------- */
 @media(max-width:1000px){
   .inner{grid-template-columns:minmax(0,1fr);min-height:0}
   .wg{grid-template-columns:1fr}
   .stage{height:420px;max-width:520px;margin:0 auto;width:100%}
+  .pom-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
 }
 @media(max-width:900px){
   .ui.top{grid-template-columns:auto 1fr;padding:12px 18px;background:var(--navbg,#0a0a0a)}
@@ -242,7 +308,8 @@ h1 span,h2 span{color:var(--mut);font-weight:300}
     <a data-go="2" data-i18n="n2">Pendidikan</a>
     <a data-go="3" data-i18n="n3">Keahlian</a>
     <a data-go="4" data-i18n="n4">Karya</a>
-    <a data-go="5" data-i18n="n5">Kontak</a>
+    <a data-go="5" data-i18n="n5">Part of Me</a>
+    <a data-go="6" data-i18n="n6">Kontak</a>
   </div>
   <div class="rt">
     <button class="lang" id="lang" aria-label="Ganti bahasa">EN</button>
@@ -263,7 +330,7 @@ h1 span,h2 span{color:var(--mut);font-weight:300}
         <p class="lead" style="margin-top:clamp(12px,2.4vh,20px);color:var(--mut)" data-i18n="tagline">Siap belajar, siap bekerja.</p>
         <div class="tags"><span class="tag live" data-i18n="open">Terbuka untuk magang / PKL</span></div>
         <div class="cta">
-          <a class="btn" data-go="5" href="#contact" data-i18n="cta1">Hubungi saya</a>
+          <a class="btn" data-go="6" href="#contact" data-i18n="cta1">Hubungi saya</a>
           <a class="btn ghost" data-go="1" href="#about" data-i18n="cta2">Kenalan dulu</a>
         </div>
       </div>
@@ -276,8 +343,8 @@ h1 span,h2 span{color:var(--mut);font-weight:300}
         <div class="win cardw" style="position:absolute;left:0;bottom:2%;width:min(54%,270px);z-index:5">
           <div class="tb"><i></i><i></i><i></i><span>fardan.jpg</span></div>
           <div class="photo checker">
-            <img id="photo" src="" alt="Foto Fardan Irfi Mubarok" hidden>
-            <div class="ph" id="ph">F<small data-i18n="photo_ph">FOTO SEGERA DIPASANG</small></div>
+            <img id="photo" src="fardan.jpg" alt="Foto Fardan Irfi Mubarok" onerror="this.style.display='none'; document.getElementById('ph').style.display='block';">
+            <div class="ph" id="ph" style="display:none;">F<small data-i18n="photo_ph">FOTO SEGERA DIPASANG</small></div>
           </div>
         </div>
         <div class="cube-scene" style="right:8%;bottom:6%"><div class="cube" style="--s:min(86px,11vh)"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></div></div>
@@ -367,12 +434,79 @@ h1 span,h2 span{color:var(--mut);font-weight:300}
     <svg class="spark" style="--w:46px;left:44%;top:11%;animation-delay:-1s" aria-hidden="true"><use href="#sp-w"/></svg>
   </section>
 
-  <!-- 06 CONTACT -->
-  <section class="slide light" id="contact">
+  <!-- 06 PART OF ME (NEW PAGE) -->
+  <section class="slide light" id="partofme">
+    <div style="min-height:100%;display:flex;flex-direction:column;justify-content:center">
+      <div class="lab"><b>06</b><span>Part of Me</span></div>
+      <h2 style="font-size: clamp(1.8rem, min(3.8vw, 7vh), 3.2rem);">Band Favorit &amp; <span>Lagu Pilihan</span></h2>
+      
+      <div class="pom-grid">
+        <!-- Turnstile -->
+        <div class="pom-card">
+          <div class="tb"><i></i><i></i><i></i><span>turnstile.jpg</span></div>
+          <div class="pom-content">
+            <div class="pom-img-wrap">
+              <!-- Ganti src dengan file foto band Turnstile Anda -->
+              <img src="turnstile.jpg" alt="Turnstile" onerror="this.src='fardan.jpg';">
+            </div>
+            <div class="pom-info">
+              <h3>Turnstile</h3>
+              <ul class="pom-songs">
+                <li>BIRDS</li>
+                <li>T.L.C</li>
+                <li>NEVER ENOUGH</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Turnover -->
+        <div class="pom-card">
+          <div class="tb"><i></i><i></i><i></i><span>turnover.jpg</span></div>
+          <div class="pom-content">
+            <div class="pom-img-wrap">
+              <!-- Ganti src dengan file foto band Turnover Anda -->
+              <img src="turnover.jpg" alt="Turnover" onerror="this.src='fardan.jpg';">
+            </div>
+            <div class="pom-info">
+              <h3>Turnover</h3>
+              <ul class="pom-songs">
+                <li>Dizzy On the Comedown</li>
+                <li>Cutting My Fingers Off</li>
+                <li>I Would Hate You If I Could</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colorcode -->
+        <div class="pom-card">
+          <div class="tb"><i></i><i></i><i></i><span>colorcode.jpg</span></div>
+          <div class="pom-content">
+            <div class="pom-img-wrap">
+              <!-- Ganti src dengan file foto band Colorcode Anda -->
+              <img src="colorcode.jpg" alt="Colorcode" onerror="this.src='fardan.jpg';">
+            </div>
+            <div class="pom-info">
+              <h3>Colorcode</h3>
+              <ul class="pom-songs">
+                <li>Merra</li>
+                <li>All Is Gone</li>
+                <li>Submerge</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 CONTACT -->
+  <section class="slide dark" id="contact">
     <div class="inner">
       <div>
         <div class="avatar" style="margin-bottom:14px"><img class="pimg" alt="Fardan"></div>
-        <div class="lab"><b>06</b><span data-i18n="e5">Kontak</span></div>
+        <div class="lab"><b>07</b><span data-i18n="e5">Kontak</span></div>
         <h2 data-i18n-html="h_ct">Mari<br><span>terhubung.</span></h2>
         <ul class="cl">
           <li><a href="https://wa.me/6285150743093" target="_blank" rel="noopener"><span><small>WhatsApp</small><b>0851-5074-3093</b></span><span class="ar">↗</span></a></li>
@@ -398,7 +532,7 @@ h1 span,h2 span{color:var(--mut);font-weight:300}
 </main>
 
 <div class="ui bot">
-  <div class="cnt"><span id="cur">01</span> / 06</div>
+  <div class="cnt"><span id="cur">01</span> / 07</div>
   <div class="prog"><i id="progbar"></i></div>
   <div class="arrows">
     <button id="prev" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button>
@@ -409,7 +543,7 @@ h1 span,h2 span{color:var(--mut);font-weight:300}
 <script>
 const T = {
   id:{
-    n1:"Tentang",n2:"Pendidikan",n3:"Keahlian",n4:"Karya",n5:"Kontak",
+    n1:"Tentang",n2:"Pendidikan",n3:"Keahlian",n4:"Karya",n5:"Part of Me",n6:"Kontak",
     l0:"Profil · 2026",sub:"Siswa RPL · SMKN Tembarak",tagline:"Siap belajar, siap bekerja.",open:"Terbuka untuk magang / PKL",
     cta1:"Hubungi saya",cta2:"Kenalan dulu",photo_ph:"FOTO SEGERA DIPASANG",
     e1:"Tentang saya",h_about:"Halo, saya<br><span>Fardan.</span>",
@@ -426,7 +560,7 @@ const T = {
     wa_hi:"Halo Fardan, saya"
   },
   en:{
-    n1:"About",n2:"Education",n3:"Skills",n4:"Work",n5:"Contact",
+    n1:"About",n2:"Education",n3:"Skills",n4:"Work",n5:"Part of Me",n6:"Contact",
     l0:"Profile · 2026",sub:"RPL student · SMKN Tembarak",tagline:"Ready to learn, ready to work.",open:"Open to internship",
     cta1:"Contact me",cta2:"Get to know me",photo_ph:"PHOTO COMING SOON",
     e1:"About me",h_about:"Hi, I'm<br><span>Fardan.</span>",
@@ -443,55 +577,7 @@ const T = {
     wa_hi:"Hello Fardan, I'm"
   }
 };
-
-/* ===== FOTO =====
-   Taruh file foto di folder yang sama dengan index.html.
-   Kode mencoba nama-nama di bawah ini satu per satu.
-   Kalau nama fotomu beda, tambahkan di daftar ini. */
-const PHOTOS = [
-    "./fardan.jpg.jpeg",
-    "./fardan.jpg",
-    "./foto-fardan.jpg"
-];
-
-function loadProfilePhoto() {
-    const images = document.querySelectorAll("#photo, .pimg");
-    let index = 0;
-
-    function tryNext(img) {
-        if (index >= PHOTOS.length) {
-            console.error("Foto profil tidak ditemukan!");
-            return;
-        }
-
-        img.src = PHOTOS[index];
-
-        img.onerror = function() {
-            index++;
-            tryNext(img);
-        };
-    }
-
-    images.forEach(img => {
-        index = 0;
-        tryNext(img);
-    });
-}
-
-loadProfilePhoto();
-function setPhoto(src){
-  document.querySelectorAll('img.pimg').forEach(i=>{ i.src=src; });
-  const h=document.getElementById("photo"); h.src=src; h.hidden=false;
-  document.getElementById("ph").hidden=true;
-}
-(function probe(i){
-  if(i>=PHOTOS.length) return;
-  const im=new Image();
-  im.onload=()=>setPhoto(PHOTOS[i]);
-  im.onerror=()=>probe(i+1);
-  im.src=PHOTOS[i];
-})(0);
-
+const PHOTO = "fardan.jpg";
 const WA = "6285150743093";
 let lang = "id";
 try { const s = localStorage.getItem("lang"); if (s === "en" || s === "id") lang = s; } catch(e){}
@@ -507,13 +593,21 @@ function apply(){
 document.getElementById("lang").onclick = ()=>{ lang = lang==="id" ? "en" : "id"; try{localStorage.setItem("lang",lang)}catch(e){} apply(); };
 document.getElementById("burger").onclick = ()=>document.getElementById("links").classList.toggle("open");
 
-/* slide horizontal */
+if (PHOTO) {
+  document.querySelectorAll('img.pimg').forEach(i => { i.src = PHOTO; });
+  const mainPhoto = document.getElementById("photo");
+  if (mainPhoto) mainPhoto.src = PHOTO;
+}
+
+/* horizontal slides */
 const track = document.getElementById("track");
 const slides = [...track.querySelectorAll(".slide")];
+const desktop = ()=>true;
 let cur = 0, lock = false;
 function goTo(i){
   i = Math.max(0, Math.min(slides.length-1, i));
-  track.scrollTo({left: slides[i].offsetLeft, behavior:"smooth"});
+  if (desktop()) track.scrollTo({left: slides[i].offsetLeft, behavior:"smooth"});
+  else slides[i].scrollIntoView({behavior:"smooth", block:"start"});
   document.getElementById("links").classList.remove("open");
 }
 function setActive(i){
@@ -526,6 +620,7 @@ function setActive(i){
   document.getElementById("next").disabled = i===slides.length-1;
 }
 track.addEventListener("scroll",()=>{
+  if(!desktop()) return;
   const i = Math.round(track.scrollLeft / track.clientWidth);
   if(i!==cur) setActive(Math.max(0,Math.min(slides.length-1,i)));
 },{passive:true});
@@ -533,7 +628,7 @@ document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",e=>
 document.getElementById("prev").onclick=()=>goTo(cur-1);
 document.getElementById("next").onclick=()=>goTo(cur+1);
 track.addEventListener("wheel",e=>{
-  if(Math.abs(e.deltaX)>Math.abs(e.deltaY)) return;
+  if(!desktop() || Math.abs(e.deltaX)>Math.abs(e.deltaY)) return;
   const p=e.target.closest(".slide"), dy=e.deltaY;
   const canScroll = p && p.scrollHeight>p.clientHeight+2 && ((dy>0 && p.scrollTop+p.clientHeight<p.scrollHeight-2)||(dy<0 && p.scrollTop>0));
   if(canScroll) return;
@@ -542,7 +637,7 @@ track.addEventListener("wheel",e=>{
   lock=true; goTo(cur+(dy>0?1:-1)); setTimeout(()=>lock=false,700);
 },{passive:false});
 document.addEventListener("keydown",e=>{
-  if(/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if(!desktop() || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
   if(e.key==="ArrowRight"||e.key==="PageDown") goTo(cur+1);
   if(e.key==="ArrowLeft"||e.key==="PageUp") goTo(cur-1);
 });
@@ -553,7 +648,7 @@ document.getElementById("form").addEventListener("submit",e=>{
   window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(d.wa_hi+" "+n+".\n\n"+m),"_blank","noopener");
 });
 document.getElementById("yr").textContent = new Date().getFullYear();
-window.addEventListener("resize",()=>track.scrollTo({left:slides[cur].offsetLeft}));
+window.addEventListener("resize",()=>{ if(desktop()) track.scrollTo({left:slides[cur].offsetLeft}); });
 apply(); setActive(0);
 </script>
 </body>
