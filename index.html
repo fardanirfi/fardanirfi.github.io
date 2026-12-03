@@ -220,6 +220,7 @@ a {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   gap: 18px;
+  align-items: stretch;
 }
 
 .card {
@@ -260,12 +261,12 @@ a {
 .span-4 { grid-column: span 4; }
 .span-3 { grid-column: span 3; }
 
-/* ---------- Hero Bento ---------- */
+/* ---------- Hero Bento (Foto Diperbesar Full) ---------- */
 .hero-card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 450px;
+  min-height: 480px;
 }
 
 .status-pill {
@@ -360,7 +361,7 @@ a {
 
 .hero-photo-card {
   padding: 0;
-  min-height: 450px;
+  min-height: 480px;
   display: flex;
   flex-direction: column;
 }
@@ -369,7 +370,7 @@ a {
   position: relative;
   flex: 1;
   width: 100%;
-  min-height: 360px;
+  min-height: 420px;
   background: #1a1a1a;
   display: grid;
   place-items: center;
@@ -381,7 +382,7 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 22%;
+  object-position: center 20%;
 }
 
 .photo-caption {
@@ -557,7 +558,7 @@ a {
   color: var(--ink);
 }
 
-/* ---------- Karya Desain Gallery (2 Kolom Slider) ---------- */
+/* ---------- Karya Desain Gallery (2 Kolom Ramping Sejajar Kanan-Kiri) ---------- */
 .design-intro {
   font-size: 0.95rem;
   color: var(--muted);
@@ -1194,7 +1195,7 @@ a {
     </div>
   </section>
 
-  <!-- 05 KARYA DESAIN (2 Kolom Slider) -->
+  <!-- 05 KARYA DESAIN (2 Kolom Ramping Span-5 Berjajar Kanan-Kiri) -->
   <section class="section" id="work">
     <div class="sec-head">
       <div class="sec-title-wrap">
@@ -1206,9 +1207,11 @@ a {
 
     <p class="design-intro">Kumpulan eksplorasi desain grafis dalam format portrait. Setiap kolom dapat digeser untuk melihat beberapa foto. Klik foto untuk memperbesar.</p>
 
-    <div class="bento">
+    <!-- Menggunakan tata letak bento dengan offset agar 2 kolom tampil proporsional di tengah/kanan-kiri -->
+    <div class="bento" style="justify-content: center;">
+      <div class="span-1" style="display:none;"></div>
       <!-- KOLOM 1: POSTER -->
-      <article class="card span-6 portrait-card">
+      <article class="card span-5 portrait-card">
         <div class="slider-container" id="slider-1">
           <div class="slider-track" id="track-1">
             <div class="slider-slide" onclick="openLightbox('jauhi.png', 'Poster — Jauhi')">
@@ -1236,8 +1239,8 @@ a {
         </div>
       </article>
 
-      <!-- KOLOM 2: KODIBOT (Dapat menampung banyak foto) -->
-      <article class="card span-6 portrait-card">
+      <!-- KOLOM 2: KODIBOT -->
+      <article class="card span-5 portrait-card">
         <div class="slider-container" id="slider-2">
           <div class="slider-track" id="track-2">
             <div class="slider-slide" onclick="openLightbox('Proposal Kodibot (1).jpg', 'Kodibot — Proposal (1)')">
@@ -1271,7 +1274,7 @@ a {
       </article>
 
       <!-- KARTU PENGALAMAN MAGANG (Judul diperkecil sesuai permintaan) -->
-      <div class="card span-12 exp-banner" style="padding: 20px 24px;">
+      <div class="card span-10 exp-banner" style="margin: 0 auto; grid-column: span 10; padding: 18px 24px;">
         <div>
           <span class="portrait-tag" style="font-size: 0.65rem;">MAGANG / PKL</span>
           <h3 class="portrait-title" style="font-size: 1.1rem; margin-top:2px;" data-i18n="w3">Pengalaman kerja &amp; magang</h3>
