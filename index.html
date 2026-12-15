@@ -58,13 +58,14 @@ a {
 }
 
 /* ---------- Typography & Global Title Consistency (Syne) ---------- */
-.sec-title,
-.hero-title,
-.edu-name,
-.skill-name,
-.work-title,
-.brand,
-.portrait-title,
+.sec-title, 
+.hero-title, 
+.card-title-main, 
+.edu-name, 
+.skill-name, 
+.work-title, 
+.brand, 
+.portrait-title, 
 .band-title {
   font-family: 'Syne', sans-serif;
   text-transform: uppercase;
@@ -242,6 +243,10 @@ a {
   border-color: transparent;
 }
 
+.card.paper .muted {
+  color: #555555;
+}
+
 .card.blood {
   background: var(--blood);
   color: #fff;
@@ -254,29 +259,9 @@ a {
 .span-6 { grid-column: span 6; }
 .span-5 { grid-column: span 5; }
 .span-4 { grid-column: span 4; }
+.span-3 { grid-column: span 3; }
 
-.stat-stack {
-  display: grid;
-  gap: 18px;
-}
-
-.contact-card-col {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.contact-intro {
-  font-size: 0.95rem;
-  color: var(--muted);
-}
-
-.form-submit-btn {
-  width: 100%;
-  margin-top: 18px;
-}
-
-/* ---------- Hero Bento ---------- */
+/* ---------- Hero Bento (Foto Diperbesar Full) ---------- */
 .hero-card {
   display: flex;
   flex-direction: column;
@@ -476,10 +461,6 @@ a {
   margin-top: 12px;
 }
 
-.stat-label-light {
-  color: rgba(255, 255, 255, 0.85);
-}
-
 /* ---------- Education Bento ---------- */
 .edu-card {
   display: flex;
@@ -577,19 +558,12 @@ a {
   color: var(--ink);
 }
 
-/* ---------- Karya Desain Gallery ---------- */
+/* ---------- Karya Desain Gallery (2 Kolom Ramping Sejajar Kanan-Kiri) ---------- */
 .design-intro {
   font-size: 0.95rem;
   color: var(--muted);
   margin-bottom: 24px;
   max-width: 640px;
-}
-
-.design-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 440px));
-  justify-content: center;
-  gap: 24px;
 }
 
 .portrait-card {
@@ -734,28 +708,12 @@ a {
 }
 
 .exp-banner {
-  max-width: 904px;
-  width: 100%;
-  margin: 20px auto 0;
-  padding: 18px 24px;
+  margin-top: 18px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-}
-
-.exp-tag-sm {
-  font-size: 0.65rem;
-}
-
-.exp-title-sm {
-  font-size: 1.1rem;
-  margin-top: 2px;
-}
-
-.exp-sub-sm {
-  font-size: 0.85rem;
 }
 
 .soon-tag {
@@ -1015,11 +973,8 @@ a {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
-  .span-8, .span-7, .span-6, .span-5, .span-4 {
+  .span-8, .span-7, .span-6, .span-5, .span-4, .span-3 {
     grid-column: span 12;
-  }
-  .design-grid {
-    grid-template-columns: 1fr;
   }
   .hero-card, .hero-photo-card {
     min-height: auto;
@@ -1101,7 +1056,7 @@ a {
     <div class="card span-5 hero-photo-card">
       <div class="hero-photo-box">
         <img id="photo" src="fardan.jpeg" alt="Foto Fardan Irfi Mubarok">
-        <div class="ph-fallback" id="ph" hidden>
+        <div class="ph-fallback" id="ph" style="display:none;">
           <span>F</span>
           <small data-i18n="photo_ph">FOTO SEGERA DIPASANG</small>
         </div>
@@ -1134,14 +1089,14 @@ a {
         </div>
       </div>
 
-      <div class="span-4 stat-stack">
+      <div class="span-4" style="display:grid; gap:18px;">
         <div class="card stat-card">
           <div class="stat-num">2024</div>
           <div class="stat-label" data-i18n="fa1">Mulai belajar di SMKN Tembarak</div>
         </div>
         <div class="card blood stat-card">
           <div class="stat-num" data-i18n="fa3b">Magang</div>
-          <div class="stat-label stat-label-light" data-i18n="fa3">Fokus dan tujuan saat ini</div>
+          <div class="stat-label" style="color:rgba(255,255,255,0.85);" data-i18n="fa3">Fokus dan tujuan saat ini</div>
         </div>
       </div>
     </div>
@@ -1240,39 +1195,41 @@ a {
     </div>
   </section>
 
-  <!-- 05 KARYA DESAIN -->
+  <!-- 05 KARYA DESAIN (2 Kolom Ramping Span-5 Berjajar Kanan-Kiri) -->
   <section class="section" id="work">
     <div class="sec-head">
       <div class="sec-title-wrap">
         <span class="sec-num">04</span>
-        <h2 class="sec-title" data-i18n="e4">Karya Desain</h2>
+        <h2 class="sec-title">Karya Desain</h2>
       </div>
-      <span class="sec-sub" data-i18n="e4_sub">Galeri Visual Pilihan</span>
+      <span class="sec-sub">Galeri Visual Pilihan</span>
     </div>
 
-    <p class="design-intro" data-i18n="e4_desc">Kumpulan eksplorasi desain grafis dalam format portrait. Setiap kolom dapat digeser untuk melihat beberapa foto. Klik foto untuk memperbesar.</p>
+    <p class="design-intro">Kumpulan eksplorasi desain grafis dalam format portrait. Setiap kolom dapat digeser untuk melihat beberapa foto. Klik foto untuk memperbesar.</p>
 
-    <div class="design-grid">
+    <!-- Menggunakan tata letak bento dengan offset agar 2 kolom tampil proporsional di tengah/kanan-kiri -->
+    <div class="bento" style="justify-content: center;">
+      <div class="span-1" style="display:none;"></div>
       <!-- KOLOM 1: POSTER -->
-      <article class="card portrait-card">
+      <article class="card span-5 portrait-card">
         <div class="slider-container" id="slider-1">
           <div class="slider-track" id="track-1">
-            <div class="slider-slide" data-lb-src="jauhi.png" data-lb-cap="Poster — Jauhi">
-              <img src="jauhi.png" alt="Jauhi">
+            <div class="slider-slide" onclick="openLightbox('jauhi.png', 'Poster — Jauhi')">
+              <img src="jauhi.png" alt="Jauhi" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\'><rect width=\'100%\' height=\'100%\' fill=\'%231a1a1a\'/><text x=\'50%\' y=\'50%\' fill=\'%238e8e8e\' font-family=\'sans-serif\' font-size=\'14\' text-anchor=\'middle\' dominant-baseline=\'middle\'>Gagal memuat: jauhi.png</text></svg>';">
             </div>
-            <div class="slider-slide" data-lb-src="thxnsmn.png" data-lb-cap="Poster — Thxnsmn">
-              <img src="thxnsmn.png" alt="Thxnsmn">
+            <div class="slider-slide" onclick="openLightbox('thxnsmn.png', 'Poster — Thxnsmn')">
+              <img src="thxnsmn.png" alt="Thxnsmn" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\'><rect width=\'100%\' height=\'100%\' fill=\'%231a1a1a\'/><text x=\'50%\' y=\'50%\' fill=\'%238e8e8e\' font-family=\'sans-serif\' font-size=\'14\' text-anchor=\'middle\' dominant-baseline=\'middle\'>Gagal memuat: thxnsmn.png</text></svg>';">
             </div>
-            <div class="slider-slide" data-lb-src="12 Rabiul Awal 1448 H.png" data-lb-cap="Poster — 12 Rabiul Awal">
-              <img src="12 Rabiul Awal 1448 H.png" alt="12 Rabiul Awal">
+            <div class="slider-slide" onclick="openLightbox('12 Rabiul Awal 1448 H.png', 'Poster — 12 Rabiul Awal')">
+              <img src="12 Rabiul Awal 1448 H.png" alt="12 Rabiul Awal" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\'><rect width=\'100%\' height=\'100%\' fill=\'%231a1a1a\'/><text x=\'50%\' y=\'50%\' fill=\'%238e8e8e\' font-family=\'sans-serif\' font-size=\'14\' text-anchor=\'middle\' dominant-baseline=\'middle\'>Gagal memuat: 12 Rabiul Awal 1448 H.png</text></svg>';">
             </div>
           </div>
-          <button type="button" class="slider-btn slider-prev" data-slider-id="1" data-dir="-1" aria-label="Foto sebelumnya">❮</button>
-          <button type="button" class="slider-btn slider-next" data-slider-id="1" data-dir="1" aria-label="Foto berikutnya">❯</button>
+          <button class="slider-btn slider-prev" onclick="moveSlide(1, -1)">❮</button>
+          <button class="slider-btn slider-next" onclick="moveSlide(1, 1)">❯</button>
           <div class="slider-dots" id="dots-1">
-            <span class="dot active" data-slider-id="1" data-slide-idx="0"></span>
-            <span class="dot" data-slider-id="1" data-slide-idx="1"></span>
-            <span class="dot" data-slider-id="1" data-slide-idx="2"></span>
+            <span class="dot active" onclick="currentSlide(1, 0)"></span>
+            <span class="dot" onclick="currentSlide(1, 1)"></span>
+            <span class="dot" onclick="currentSlide(1, 2)"></span>
           </div>
         </div>
         <div class="portrait-meta">
@@ -1283,29 +1240,29 @@ a {
       </article>
 
       <!-- KOLOM 2: KODIBOT -->
-      <article class="card portrait-card">
+      <article class="card span-5 portrait-card">
         <div class="slider-container" id="slider-2">
           <div class="slider-track" id="track-2">
-            <div class="slider-slide" data-lb-src="Proposal Kodibot (1).jpg" data-lb-cap="Kodibot — Proposal (1)">
-              <img src="Proposal Kodibot (1).jpg" alt="Proposal Kodibot (1)">
+            <div class="slider-slide" onclick="openLightbox('Proposal Kodibot (1).jpg', 'Kodibot — Proposal (1)')">
+              <img src="Proposal Kodibot (1).jpg" alt="Proposal Kodibot (1)" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\'><rect width=\'100%\' height=\'100%\' fill=\'%231a1a1a\'/><text x=\'50%\' y=\'50%\' fill=\'%238e8e8e\' font-family=\'sans-serif\' font-size=\'14\' text-anchor=\'middle\' dominant-baseline=\'middle\'>Gagal memuat: Proposal Kodibot (1).jpg</text></svg>';">
             </div>
-            <div class="slider-slide" data-lb-src="14.jpg" data-lb-cap="Kodibot — 14">
-              <img src="14.jpg" alt="14.jpg">
+            <div class="slider-slide" onclick="openLightbox('14.jpg', 'Kodibot — 14')">
+              <img src="14.jpg" alt="14.jpg" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\'><rect width=\'100%\' height=\'100%\' fill=\'%231a1a1a\'/><text x=\'50%\' y=\'50%\' fill=\'%238e8e8e\' font-family=\'sans-serif\' font-size=\'14\' text-anchor=\'middle\' dominant-baseline=\'middle\'>Gagal memuat: 14.jpg</text></svg>';">
             </div>
-            <div class="slider-slide" data-lb-src="15.jpg" data-lb-cap="Kodibot — 15">
-              <img src="15.jpg" alt="15.jpg">
+            <div class="slider-slide" onclick="openLightbox('15.jpg', 'Kodibot — 15')">
+              <img src="15.jpg" alt="15.jpg" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\'><rect width=\'100%\' height=\'100%\' fill=\'%231a1a1a\'/><text x=\'50%\' y=\'50%\' fill=\'%238e8e8e\' font-family=\'sans-serif\' font-size=\'14\' text-anchor=\'middle\' dominant-baseline=\'middle\'>Gagal memuat: 15.jpg</text></svg>';">
             </div>
-            <div class="slider-slide" data-lb-src="19.jpg" data-lb-cap="Kodibot — 19">
-              <img src="19.jpg" alt="19.jpg">
+            <div class="slider-slide" onclick="openLightbox('19.jpg', 'Kodibot — 19')">
+              <img src="19.jpg" alt="19.jpg" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\'><rect width=\'100%\' height=\'100%\' fill=\'%231a1a1a\'/><text x=\'50%\' y=\'50%\' fill=\'%238e8e8e\' font-family=\'sans-serif\' font-size=\'14\' text-anchor=\'middle\' dominant-baseline=\'middle\'>Gagal memuat: 19.jpg</text></svg>';">
             </div>
           </div>
-          <button type="button" class="slider-btn slider-prev" data-slider-id="2" data-dir="-1" aria-label="Foto sebelumnya">❮</button>
-          <button type="button" class="slider-btn slider-next" data-slider-id="2" data-dir="1" aria-label="Foto berikutnya">❯</button>
+          <button class="slider-btn slider-prev" onclick="moveSlide(2, -1)">❮</button>
+          <button class="slider-btn slider-next" onclick="moveSlide(2, 1)">❯</button>
           <div class="slider-dots" id="dots-2">
-            <span class="dot active" data-slider-id="2" data-slide-idx="0"></span>
-            <span class="dot" data-slider-id="2" data-slide-idx="1"></span>
-            <span class="dot" data-slider-id="2" data-slide-idx="2"></span>
-            <span class="dot" data-slider-id="2" data-slide-idx="3"></span>
+            <span class="dot active" onclick="currentSlide(2, 0)"></span>
+            <span class="dot" onclick="currentSlide(2, 1)"></span>
+            <span class="dot" onclick="currentSlide(2, 2)"></span>
+            <span class="dot" onclick="currentSlide(2, 3)"></span>
           </div>
         </div>
         <div class="portrait-meta">
@@ -1315,16 +1272,16 @@ a {
           <a href="https://canva.link/hftvbmzkbsv0fso" target="_blank" rel="noopener" class="canva-link-btn">Buka Desain di Canva ↗</a>
         </div>
       </article>
-    </div>
 
-    <!-- KARTU PENGALAMAN MAGANG -->
-    <div class="card exp-banner">
-      <div>
-        <span class="portrait-tag exp-tag-sm">MAGANG / PKL</span>
-        <h3 class="portrait-title exp-title-sm" data-i18n="w3">Pengalaman kerja &amp; magang</h3>
-        <p class="portrait-sub exp-sub-sm" data-i18n="w3d">Belum ada pengalaman kerja formal. Praktik Kerja Lapangan (PKL) akan menjadi langkah profesional pertama saya.</p>
+      <!-- KARTU PENGALAMAN MAGANG (Judul diperkecil sesuai permintaan) -->
+      <div class="card span-10 exp-banner" style="margin: 0 auto; grid-column: span 10; padding: 18px 24px;">
+        <div>
+          <span class="portrait-tag" style="font-size: 0.65rem;">MAGANG / PKL</span>
+          <h3 class="portrait-title" style="font-size: 1.1rem; margin-top:2px;" data-i18n="w3">Pengalaman kerja &amp; magang</h3>
+          <p class="portrait-sub" style="font-size: 0.85rem;" data-i18n="w3d">Belum ada pengalaman kerja formal. Praktik Kerja Lapangan (PKL) akan menjadi langkah profesional pertama saya.</p>
+        </div>
+        <span class="soon-tag" data-i18n="soon">siap untuk PKL</span>
       </div>
-      <span class="soon-tag" data-i18n="soon">siap untuk PKL</span>
     </div>
   </section>
 
@@ -1394,7 +1351,7 @@ a {
             <span class="song-name">Cutting My Fingers Off</span>
             <div class="song-links">
               <a href="https://www.youtube.com/results?search_query=Turnover+Cutting+My+Fingers+Off" target="_blank" rel="noopener">YT</a>
-              <a href="https://open.spotify.com/search/Turnover%20Cutting%20My+Fingers+Off" target="_blank" rel="noopener">Spotify</a>
+              <a href="https://open.spotify.com/search/Turnover%20Cutting%20My%20Fingers%20Off" target="_blank" rel="noopener">Spotify</a>
             </div>
           </li>
           <li class="song-item">
@@ -1454,9 +1411,9 @@ a {
     </div>
 
     <div class="bento">
-      <div class="card span-5 contact-card-col">
+      <div class="card span-5" style="display:flex; flex-direction:column; justify-content:space-between;">
         <div>
-          <p class="contact-intro" data-i18n="ct_brief">Terbuka untuk peluang magang (PKL), diskusi proyek desain &amp; pengembangan web, atau sekadar berkenalan. Jangan ragu untuk menghubungi saya melalui kontak di bawah atau kirim pesan langsung lewat formulir di samping.</p>
+          <p style="font-size:0.95rem; color:var(--muted);" data-i18n="ct_brief">Terbuka untuk peluang magang (PKL), diskusi proyek desain &amp; pengembangan web, atau sekadar berkenalan. Jangan ragu untuk menghubungi saya melalui kontak di bawah atau kirim pesan langsung lewat formulir di samping.</p>
           <ul class="contact-links">
             <li>
               <a href="https://wa.me/6285150743093" target="_blank" rel="noopener">
@@ -1504,7 +1461,7 @@ a {
             <textarea id="msg" required placeholder="Tuliskan catatan atau detail proyek di sini..."></textarea>
           </div>
         </div>
-        <button class="btn form-submit-btn" type="submit">
+        <button class="btn" type="submit" style="width:100%; margin-top:18px;">
           <span data-i18n="f_send">Kirim Brief ke WhatsApp</span> →
         </button>
         <p class="form-note" data-i18n="f_note">Pesan akan langsung terbuka di WhatsApp Fardan.</p>
@@ -1520,9 +1477,9 @@ a {
 </main>
 
 <!-- LIGHTBOX MODAL -->
-<div class="lightbox" id="lightbox">
-  <div class="lightbox-inner" id="lightbox-inner">
-    <button type="button" class="lightbox-close" id="lightbox-close">Tutup ✕</button>
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-inner" onclick="event.stopPropagation()">
+    <button class="lightbox-close" onclick="closeLightbox()">Tutup ✕</button>
     <img id="lb-img" src="" alt="Preview Desain">
     <p class="lightbox-cap" id="lb-cap"></p>
   </div>
@@ -1581,13 +1538,12 @@ function updateSlider(id) {
   if (!track) return;
   track.style.transform = `translateX(-${sliderIndexes[id] * 100}%)`;
   dots.forEach((dot, idx) => {
-    dot.classList.toggle("active", idx === sliderIndexes[id]);
+    dot.classList.toggle('active', idx === sliderIndexes[id]);
   });
 }
 
 function moveSlide(id, direction) {
   const track = document.getElementById(`track-${id}`);
-  if (!track || !track.children.length) return;
   const totalSlides = track.children.length;
   sliderIndexes[id] = (sliderIndexes[id] + direction + totalSlides) % totalSlides;
   updateSlider(id);
@@ -1612,32 +1568,6 @@ function closeLightbox() {
   document.getElementById("lightbox").classList.remove("open");
 }
 
-document.querySelectorAll(".slider-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const id = Number(btn.dataset.sliderId);
-    const dir = Number(btn.dataset.dir);
-    moveSlide(id, dir);
-  });
-});
-
-document.querySelectorAll(".dot").forEach(dot => {
-  dot.addEventListener("click", () => {
-    const id = Number(dot.dataset.sliderId);
-    const idx = Number(dot.dataset.slideIdx);
-    currentSlide(id, idx);
-  });
-});
-
-document.querySelectorAll(".slider-slide").forEach(slide => {
-  slide.addEventListener("click", () => {
-    openLightbox(slide.dataset.lbSrc, slide.dataset.lbCap);
-  });
-});
-
-document.getElementById("lightbox").addEventListener("click", closeLightbox);
-document.getElementById("lightbox-inner").addEventListener("click", e => e.stopPropagation());
-document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
-
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") closeLightbox();
 });
@@ -1658,15 +1588,15 @@ function loadProfilePhoto() {
 
   function tryNext() {
     if (index >= PHOTOS.length) {
-      img.hidden = true;
-      if (ph) ph.hidden = false;
+      img.style.display = "none";
+      if (ph) ph.style.display = "block";
       return;
     }
     const testImg = new Image();
     testImg.onload = function() {
       img.src = PHOTOS[index];
-      img.hidden = false;
-      if (ph) ph.hidden = true;
+      img.style.display = "block";
+      if (ph) ph.style.display = "none";
     };
     testImg.onerror = function() {
       index++;
@@ -1729,8 +1659,3 @@ apply();
 </script>
 </body>
 </html>
-
-<ElicitationsGroup message="Jika masih ada yang ingin disesuaikan pada file HTML ini:">
-  <Elicitation label="Taruh link di kartu lain" query="Pindahkan atau tambahkan tombol link Canva [https://canva.link/hftvbmzkbsv0fso](https://canva.link/hftvbmzkbsv0fso) ke bagian lain di portofolio."/>
-  <Elicitation label="Cek gambar gagal muat" query="Beberapa foto desain di galeri belum muncul saat halaman dibuka, bantu periksa."/>
-</ElicitationsGroup>
